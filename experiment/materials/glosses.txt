@@ -1,0 +1,776 @@
+# Glosses and translations for materials.tex, read by make-materials.py.
+# Each block: German sentence / word-by-word gloss (one gloss per German word) / free translation.
+# In glosses, "a|b" glosses a position that differs between conditions (left: VER, right: NVER);
+# all-caps feature labels after a dot (have.IND) are set in small caps.
+# For Exp. 1B context sentences, the block starts at the auxiliary; the adverbs are glossed in make-materials.py.
+
+# ---------------- Experiment 1A ----------------
+Nina hat keinen Assistenten angestellt.
+Nina has no assistant hired
+Nina hasn't hired an assistant.
+
+Nina hat David nicht als Assistenten angestellt.
+Nina has David not as assistant hired
+Nina hasn't hired David as an assistant.
+
+Für die großen Projekte hat er zu viel Einarbeitungszeit gebraucht.
+for the big projects have.IND|have.IRR he too much training.time needed
+For the big projects, he {needed | would have needed} too much training time.
+
+Benjamin hat dieses Jahr keine Auszubildende angenommen.
+Benjamin has this year no trainee taken.on
+Benjamin hasn't taken on a trainee this year.
+
+Benjamin hat Romina dieses Jahr nicht als Auszubildende angenommen.
+Benjamin has Romina this year not as trainee taken.on
+Benjamin hasn't taken on Romina as a trainee this year.
+
+Zum Bedauern aller hat sie Schwierigkeiten aufgrund der diesjährigen Umstrukturierung gehabt.
+to.the regret of.all have.IND|have.IRR she difficulties due.to the this.year's restructuring had
+To everyone's regret, she {had | would have had} difficulties due to this year's restructuring.
+
+Lisa hat für das Projekt keinen Berater eingestellt.
+Lisa has for the project no consultant hired
+Lisa hasn't hired a consultant for the project.
+
+Lisa hat Maximilian nicht für das Projekt als Berater eingestellt.
+Lisa has Maximilian not for the project as consultant hired
+Lisa hasn't hired Maximilian as a consultant for the project.
+
+In arbeitsreichen Zeiten hat er unverhältnismäßig viel Druck gemacht.
+in busy times have.IND|have.IRR he disproportionately much pressure made
+In busy times, he {applied | would have applied} disproportionate pressure.
+
+Martin hat immer noch keine Geldgeberin akquiriert.
+Martin has always still no investor acquired
+Martin still hasn't acquired an investor.
+
+Martin hat Johanna immer noch nicht als Geldgeberin akquiriert.
+Martin has Johanna always still not as investor acquired
+Martin still hasn't acquired Johanna as an investor.
+
+Nach den ersten großen Gewinnen hat sie einen übertrieben großen Anteil zurückverlangt.
+after the first big profits have.IND|have.IRR she an excessively large share demanded.back
+After the first big profits, she {demanded | would have demanded} an excessively large share back.
+
+Daria hat im Endeffekt keinen Hausmeister eingestellt.
+Daria has in.the end no caretaker hired
+In the end, Daria didn't hire a caretaker.
+
+Daria hat Johannes im Endeffekt nicht als Hausmeister eingestellt.
+Daria has Johannes in.the end not as caretaker hired
+In the end, Daria didn't hire Johannes as a caretaker.
+
+Am frühen Morgen hat er immer sehr viel Lärm gemacht.
+at.the early morning have.IND|have.IRR he always very much noise made
+Early in the morning, he {always made | would always have made} a lot of noise.
+
+Michael hat keine Partnerin für sich gewinnen können.
+Michael has no partner for himself win be.able
+Michael wasn't able to win over a partner.
+
+Michael hat Katharina nicht als Partnerin für sich gewonnen können.
+Michael has Katharina not as partner for himself won be.able
+Michael wasn't able to win over Katharina as a partner.
+
+Während seiner Schichtarbeit hat sie sich wohl schwergetan, mit seinem Tagesrhythmus klarzukommen.
+during his shift.work have.IND|have.IRR she REFL probably struggled with his daily.rhythm to.cope
+During his shift work, she {probably struggled | would probably have struggled} to cope with his daily rhythm.
+
+Hannah hat für ihre zwielichtigen Geschäfte keinen Komplizen rekrutiert.
+Hannah has for her shady dealings no accomplice recruited
+Hannah hasn't recruited an accomplice for her shady dealings.
+
+Hannah hat Tristan für ihre zwielichtigen Geschäfte nicht als Komplizen rekrutiert.
+Hannah has Tristan for her shady dealings not as accomplice recruited
+Hannah hasn't recruited Tristan as an accomplice for her shady dealings.
+
+Bei riskanten Vorhaben hat er zu viel Aufmerksamkeit von den Behörden auf sich gezogen.
+at risky ventures have.IND|have.IRR he too much attention from the authorities onto himself drawn
+In risky ventures, he {drew | would have drawn} too much attention from the authorities.
+
+Leo hat für die Behandlung seiner Rückenschmerzen noch keine Ärztin ausgewählt.
+Leo has for the treatment of.his back.pain still no doctor chosen
+Leo hasn't chosen a doctor for the treatment of his back pain yet.
+
+Leo hat Emma für die Behandlung seiner Rückenschmerzen nicht als Ärztin ausgewählt.
+Leo has Emma for the treatment of.his back.pain not as doctor chosen
+Leo hasn't chosen Emma as the doctor for the treatment of his back pain.
+
+In Sprechstunden hat sie seine Vorliebe für ganzheitliche Medizin nicht nachvollziehen können.
+in consultations have.IND|have.IRR she his preference for holistic medicine not understand be.able
+In consultations, she {wasn't | wouldn't have been} able to understand his preference for holistic medicine.
+
+Kathi hat für ihr Nachhilfe-Nebengewerbe keinen Steuerberater beauftragt.
+Kathi has for her tutoring.side.business no tax.advisor engaged
+Kathi hasn't engaged a tax advisor for her tutoring side business.
+
+Kathi hat Paul für ihr Nachhilfe-Nebengewerbe nicht als Steuerberater beauftragt.
+Kathi has Paul for her tutoring.side.business not as tax.advisor engaged
+Kathi hasn't engaged Paul as a tax advisor for her tutoring side business.
+
+Bei ihrem geringen Umsatz hat er deutlich zu viel Honorar verlangt.
+at her low turnover have.IND|have.IRR he clearly too much fee charged
+Given her low turnover, he {charged | would have charged} far too high a fee.
+
+Anton hat aufgrund von der Auswertung der Agentur keine Tochter adoptieren können.
+Anton has because of the assessment of.the agency no daughter adopt be.able
+Because of the agency's assessment, Anton wasn't able to adopt a daughter.
+
+Anton hat Melissa aufgrund von der Auswertung der Agentur nicht adoptieren können.
+Anton has Melissa because of the assessment of.the agency not adopt be.able
+Because of the agency's assessment, Anton wasn't able to adopt Melissa.
+
+Bei seinem Einkommen hat sie leider nur unzureichend versorgt werden können.
+at his income have.IND|have.IRR she unfortunately only insufficiently provided.for be be.able
+With his income, she {could | could have} unfortunately only {be | been} insufficiently provided for.
+
+Julia hat im Endeffekt keinen Projektmanager bestimmt.
+Julia has in.the end no project.manager appointed
+In the end, Julia didn't appoint a project manager.
+
+Julia hat Alexander im Endeffekt nicht als Projektmanager bestimmt.
+Julia has Alexander in.the end not as project.manager appointed
+In the end, Julia didn't appoint Alexander as project manager.
+
+Bis zur ersten großen Abgabe hat er ohnehin nur kleine Aufgaben übernommen.
+until to.the first big deadline have.IND|have.IRR he anyway only small tasks taken.on
+Until the first big deadline, he {only took on | would only have taken on} small tasks anyway.
+
+Reinhard hat in seiner Stammkneipe keine Freundin getroffen.
+Reinhard has in his local.pub no girlfriend met
+Reinhard didn't meet a girlfriend in his local pub.
+
+Reinhard hat Rebecca in seiner Stammkneipe nicht getroffen.
+Reinhard has Rebecca in his local.pub not met
+Reinhard didn't meet Rebecca in his local pub.
+
+Beim täglichen Feierabendbier ist sie eine willkommene Gesellschaft gewesen.
+at.the daily after.work.beer be.IND|be.IRR she a welcome company been
+At the daily after-work beer, she {was | would have been} welcome company.
+
+Nora hat für den Innovationspreis noch keinen Gewinner gekürt.
+Nora has for the innovation.prize still no winner chosen
+Nora hasn't chosen a winner for the innovation prize yet.
+
+Nora hat Ali für den Innovationspreis nicht zum Gewinner gekürt.
+Nora has Ali for the innovation.prize not as.the winner chosen
+Nora hasn't chosen Ali as the winner of the innovation prize.
+
+Heute Morgen hat er einen langen Post über den Wettbewerb auf Twitter gepostet.
+this morning have.IND|have.IRR he a long post about the competition on Twitter posted
+This morning, he {posted | would have posted} a long post about the competition on Twitter.
+
+Daniel hat letztendlich keine Putzfrau angeheuert.
+Daniel has ultimately no cleaner hired
+Ultimately, Daniel didn't hire a cleaner.
+
+Daniel hat Karla letztendlich nicht als Putzfrau angeheuert.
+Daniel has Karla ultimately not as cleaner hired
+Ultimately, Daniel didn't hire Karla as a cleaner.
+
+Nach Geschäftsschluss hat sie weiterhin Zugang zum Gebäude gebraucht.
+after closing.time have.IND|have.IRR she still access to.the building needed
+After closing time, she {still needed | would still have needed} access to the building.
+
+Sarah hat trotz großer Bemühungen keinen Mentor bekommen.
+Sarah has despite great efforts no mentor got
+Despite great efforts, Sarah didn't get a mentor.
+
+Sarah hat Tobias trotz großer Bemühungen nicht als Mentor bekommen.
+Sarah has Tobias despite great efforts not as mentor got
+Despite great efforts, Sarah didn't get Tobias as a mentor.
+
+Bei schwierigen Karriereschritten hat er mit wertvollen Ratschlägen helfen können.
+at difficult career.steps have.IND|have.IRR he with valuable advice help be.able
+With difficult career steps, he {was | would have been} able to help with valuable advice.
+
+Lukas hat keine neue Projektleiterin eingestellt.
+Lukas has no new project.lead hired
+Lukas hasn't hired a new project lead.
+
+Lukas hat Nadine nicht als Projektleiterin eingestellt.
+Lukas has Nadine not as project.lead hired
+Lukas hasn't hired Nadine as project lead.
+
+Während der heißen Phase des Kundenprojekts hat sie zu viele Teams gleichzeitig koordinieren müssen.
+during the hot phase of.the client.project have.IND|have.IRR she too many teams simultaneously coordinate must
+During the critical phase of the client project, she {had | would have had} to coordinate too many teams at once.
+
+Anja hat für den Pop-Up Store keinen Architekten beauftragt.
+Anja has for the pop-up store no architect commissioned
+Anja hasn't commissioned an architect for the pop-up store.
+
+Anja hat Jan für den Pop-Up Store nicht als Architekten beauftragt.
+Anja has Jan for the pop-up store not as architect commissioned
+Anja hasn't commissioned Jan as the architect for the pop-up store.
+
+Am Ende hat er bei den unkonventionellen Ideen Bedenken gehabt.
+at.the end have.IND|have.IRR he at the unconventional ideas concerns had
+In the end, he {had | would have had} concerns about the unconventional ideas.
+
+Jonathan hat sich noch keine Therapeutin ausgesucht.
+Jonathan has REFL still no therapist chosen
+Jonathan hasn't chosen a therapist yet.
+
+Jonathan hat sich Sabrina nicht als Therapeutin ausgesucht.
+Jonathan has REFL Sabrina not as therapist chosen
+Jonathan hasn't chosen Sabrina as his therapist.
+
+In ersten Gesprächen hat sie erst nur relativ unklare Behandlungspläne mitteilen können.
+in first sessions have.IND|have.IRR she at.first only relatively unclear treatment.plans communicate be.able
+In first sessions, she {was | would have been} able to communicate only relatively unclear treatment plans at first.
+
+Lena hat für die Besprechung keinen Protokollanten ernannt.
+Lena has for the meeting no minute.taker appointed
+Lena hasn't appointed a minute-taker for the meeting.
+
+Lena hat Ben für die Besprechung nicht als Protokollanten ernannt.
+Lena has Ben for the meeting not as minute.taker appointed
+Lena hasn't appointed Ben as minute-taker for the meeting.
+
+Bei den hitzigen Debatten hat er sowieso zu langsam geschrieben.
+at the heated debates have.IND|have.IRR he anyway too slowly written
+In the heated debates, he {wrote | would have written} too slowly anyway.
+
+Nach einem langen Prozess hat Vanessa leider keinen Sohn adoptieren können.
+after a long process has Vanessa unfortunately no son adopt be.able
+After a long process, Vanessa unfortunately wasn't able to adopt a son.
+
+Nach einem langen Prozess hat Vanessa Felix leider nicht adoptieren können.
+after a long process has Vanessa Felix unfortunately not adopt be.able
+After a long process, Vanessa unfortunately wasn't able to adopt Felix.
+
+In den ersten Jahren hat er sich mit den zugegenen Lebensumständen schwergetan.
+in the first years have.IND|have.IRR he REFL with the present living.conditions struggled
+In the first years, he {struggled | would have struggled} with the living conditions.
+
+Axel hat auf der Weihnachtsfeier keine Freundin gefunden.
+Axel has at the Christmas.party no girlfriend found
+Axel didn't find a girlfriend at the Christmas party.
+
+Axel hat Sandra auf der Sylvesterparty nicht gefunden.
+Axel has Sandra at the New.Year's.Eve.party not found
+Axel didn't find Sandra at the New Year's Eve party.
+
+Mit etwas Glück hat sie die Stimmung ein bisschen aufgehellt.
+with some luck have.IND|have.IRR she the mood a bit brightened
+With some luck, she {brightened | would have brightened} the mood a bit.
+
+Anna hat für ihre Kleinkinder keinen Babysitter engagiert.
+Anna has for her toddlers no babysitter hired
+Anna hasn't hired a babysitter for her toddlers.
+
+Anna hat Sebastian nicht als Babysitter engagiert.
+Anna has Sebastian not as babysitter hired
+Anna hasn't hired Sebastian as a babysitter.
+
+Anderen Eltern zufolge hat er einen schlechten Einfluss auf die Kinder gehabt.
+other parents according.to have.IND|have.IRR he a bad influence on the children had
+According to other parents, he {had | would have had} a bad influence on the children.
+
+Elias hat für seinen Geburtstag keine Privatköchin bestellt.
+Elias has for his birthday no private.chef booked
+Elias hasn't booked a private chef for his birthday.
+
+Elias hat Stephanie für seinen Geburtstag nicht als Privatköchin bestellt.
+Elias has Stephanie for his birthday not as private.chef booked
+Elias hasn't booked Stephanie as a private chef for his birthday.
+
+Für Familienfeiern hat sie einfach zu hohe Preise verlangt.
+for family.celebrations have.IND|have.IRR she simply too high prices charged
+For family celebrations, she {charged | would have charged} simply too high prices.
+
+Stefan hat für die 12. Klasse keine Klassenlehrerin eingeteilt.
+Stefan has for the 12th grade no class.teacher assigned
+Stefan hasn't assigned a class teacher for the 12th grade.
+
+Stefan hat Marie für die 12. Klasse nicht als Klassenlehrerin eingeteilt.
+Stefan has Marie for the 12th grade not as class.teacher assigned
+Stefan hasn't assigned Marie as class teacher for the 12th grade.
+
+In der Oberstufe hat sie nur sehr ineffektiv unterrichten können.
+in the upper.school have.IND|have.IRR she only very ineffectively teach be.able
+In the upper grades, she {was | would have been} able to teach only very ineffectively.
+
+Lotta hat noch keinen neuen Geschäftsführer ausgewählt.
+Lotta has still no new managing.director chosen
+Lotta hasn't chosen a new managing director yet.
+
+Lotta hat Aaron nicht als neuen Geschäftsführer ausgewählt.
+Lotta has Aaron not as new managing.director chosen
+Lotta hasn't chosen Aaron as the new managing director.
+
+In den nächsten paar Tagen hat er schon wichtige Weichen stellen müssen.
+in the next few days have.IND|have.IRR he already important switches set must
+In the next few days, he {had | would have had} to set an important course already.
+
+Tim hat für den Werbespot noch keine Schauspielerin an Bord geholt.
+Tim has for the commercial still no actress on board brought
+Tim hasn't brought an actress on board for the commercial yet.
+
+Tim hat Anna für den Werbespot nicht als Schauspielerin an Bord geholt.
+Tim has Anna for the commercial not as actress on board brought
+Tim hasn't brought Anna on board as an actress for the commercial.
+
+In der Konzeption hat sie eher zur Anspannung im Team beigetragen.
+in the conception have.IND|have.IRR she rather to.the tension in.the team contributed
+During the planning, she {contributed | would have contributed} to tension in the team rather than helped.
+
+Tom hat bei seiner Scheidung keine Anwältin beauftragt.
+Tom has at his divorce no lawyer engaged
+Tom didn't engage a lawyer for his divorce.
+
+Tom hat Viktoria bei seiner Scheidung nicht als Anwältin beauftragt.
+Tom has Viktoria at his divorce not as lawyer engaged
+Tom didn't engage Viktoria as his lawyer for his divorce.
+
+Vor dem Prozess hat sie ein zu hohes Honorar verlangt.
+before the trial have.IND|have.IRR she a too high fee charged
+Before the trial, she {charged | would have charged} too high a fee.
+
+Laura hat gestern Abend kein Date gefunden.
+Laura has yesterday evening no date found
+Laura didn't find a date last night.
+
+Laura hat Leon gestern Abend nicht gefunden.
+Laura has Leon yesterday evening not found
+Laura didn't find Leon last night.
+
+Beim Abendessen hat er die ganze Gruppe gut unterhalten.
+at.the dinner have.IND|have.IRR he the whole group well entertained
+At dinner, he {entertained | would have entertained} the whole group well.
+
+Dennis hat keine neue Zoowärterin angeheuert.
+Dennis has no new zookeeper hired
+Dennis hasn't hired a new zookeeper.
+
+Dennis hat Cara nicht als Zoowärterin angeheuert.
+Dennis has Cara not as zookeeper hired
+Dennis hasn't hired Cara as a zookeeper.
+
+Im Winter hat sie mehr Probleme erzeugt als gelöst.
+in.the winter have.IND|have.IRR she more problems created than solved
+In winter, she {created | would have created} more problems than she solved.
+
+Nicole hat für die Betriebsmannschaft noch keinen Trainer auserkoren.
+Nicole has for the company.team still no coach chosen
+Nicole hasn't chosen a coach for the company team yet.
+
+Nicole hat Oliver für die Betriebsmannschaft nicht als Trainer auserkoren.
+Nicole has Oliver for the company.team not as coach chosen
+Nicole hasn't chosen Oliver as coach for the company team.
+
+Für Wettkampfphasen hat er zu strenge Trainingspläne konzipiert.
+for competition.phases have.IND|have.IRR he too strict training.plans designed
+For competition phases, he {designed | would have designed} too strict training plans.
+
+Lara hat für ihr Start-Up keinen Geschäftspartner nominiert.
+Lara has for her start-up no business.partner nominated
+Lara hasn't nominated a business partner for her start-up.
+
+Lara hat Julian für ihr Start-Up nicht als Geschäftspartner nominiert.
+Lara has Julian for her start-up not as business.partner nominated
+Lara hasn't nominated Julian as a business partner for her start-up.
+
+Gerüchten zufolge hat er das Unternehmen finanziell unter Druck gesetzt.
+rumours according.to have.IND|have.IRR he the company financially under pressure put
+According to rumours, he {put | would have put} the company under financial pressure.
+
+Yasin hat keine Elektrikerin für die Renovierung eingestellt.
+Yasin has no electrician for the renovation hired
+Yasin hasn't hired an electrician for the renovation.
+
+Yasin hat Greta für die Renovierung nicht als Elektrikerin eingestellt.
+Yasin has Greta for the renovation not as electrician hired
+Yasin hasn't hired Greta as an electrician for the renovation.
+
+Seiner Meinung nach hat sie schlecht in das bestehende Team gepasst.
+his opinion after have.IND|have.IRR she badly into the existing team fitted
+In his opinion, she {fit | would have fit} badly into the existing team.
+
+# ---------------- Experiment 1B ----------------
+hat Susanne sich letztens einen neuen Hausarzt ausgesucht.
+has Susanne REFL recently a new family.doctor chosen
+{Luckily | Maybe}, Susanne recently chose a new family doctor.
+
+Beim ersten Besuch hat er ein gründliches Check-up gemacht.
+at.the first visit have.IND|would he a thorough check-up done|do
+At the first visit, he {did | would do} a thorough check-up.
+
+hat Linus diesen Monat eine Katze aus dem Tierheim adoptiert.
+has Linus this month a cat from the animal.shelter adopted
+{Happily | Possibly}, Linus adopted a cat from the animal shelter this month.
+
+In der Eingewöhnungsphase hat sie ziemlich viel geschlafen.
+in the settling.in.phase have.IND|would she quite a.lot slept|sleep
+While settling in, she {slept | would sleep} quite a lot.
+
+hat Sylvia für die Hochzeit im Juni einen Barkeeper gebucht.
+has Sylvia for the wedding in.the June a bartender booked
+{As expected | Possibly}, Sylvia booked a bartender for the wedding in June.
+
+Bei der Feier hat er alle Gäste mit Getränken versorgt.
+at the celebration have.IND|would he all guests with drinks supplied|supply
+At the celebration, he {supplied | would supply} all guests with drinks.
+
+hat Adam letzte Woche eine neue Kellnerin für das Cafe eingestellt.
+has Adam last week a new waitress for the café hired
+{Indeed | Possibly}, Adam hired a new waitress for the café last week.
+
+Während der Stoßzeiten hat sie schnell und freundlich gearbeitet.
+during the rush.hours have.IND|would she quickly and friendly worked|work
+During rush hours, she {worked | would work} quickly and in a friendly way.
+
+hat Marianne sich neulich einen Hund angeschafft.
+has Marianne REFL recently a dog acquired
+{As expected | Possibly}, Marianne recently got a dog.
+
+In den ersten Wochen hat er schon im Garten gepinkelt.
+in the first weeks have.IND|would he already in.the garden peed|pee
+In the first weeks, he {already peed | would already pee} in the garden.
+
+hat Lorenz eine Yogalehrerin für entspannte Einheiten am Abend engagiert.
+has Lorenz a yoga.teacher for relaxed sessions at.the evening hired
+{Funnily | Possibly}, Lorenz hired a yoga teacher for relaxed evening sessions.
+
+Vor den Sitzungen hat sie nach den Wünschen der Teilnehmenden gefragt.
+before the sessions have.IND|would she after the wishes of.the participants asked|ask
+Before the sessions, she {asked | would ask} about the participants' wishes.
+
+hat Karolina sich diesen Monat einen Gitarrenlehrer gesucht.
+has Karolina REFL this month a guitar.teacher sought
+{Indeed | Possibly}, Karolina looked for a guitar teacher this month.
+
+Mit tollen Liedern hat er einen hervorragenden Kursplan erstellt.
+with great songs have.IND|would he an excellent course.plan created|create
+With great songs, he {created | would create} an excellent course plan.
+
+hat Jonas für das Vereinsfest am Samstag eine Moderatorin gebucht.
+has Jonas for the club.party on.the Saturday a host booked
+{Luckily | Maybe}, Jonas booked a host for the club party on Saturday.
+
+Während der Veranstaltung hat sie das Publikum bei der Stange gehalten.
+during the event have.IND|would she the audience at the pole kept|keep
+During the event, she {kept | would keep} the audience engaged.
+
+hat Theresa zum neuen Semester einen Mitbewohner aufgenommen.
+has Theresa to.the new semester a flatmate taken.in
+{Surprisingly | Possibly}, Theresa took in a flatmate for the new semester.
+
+Während ihres Urlaubs hat er sich um die Wohnung gekümmert.
+during her vacation have.IND|would he REFL about the flat cared|care
+During her vacation, he {took | would take} care of the flat.
+
+hat Anton für das exklusive Dinner-Event eine Empfangs-Hostess eingeladen.
+has Anton for the exclusive dinner.event a reception.hostess invited
+{Luckily | Possibly}, Anton invited a reception hostess for the exclusive dinner event.
+
+Vor dem Essen hat sie den Gästen einen Aperitif gereicht.
+before the meal have.IND|would she the guests an aperitif served|serve
+Before the meal, she {served | would serve} the guests an aperitif.
+
+hat Erika dieses Jahr einen Bewerbungstrainer beauftragt.
+has Erika this year an application.coach engaged
+{Happily | Maybe}, Erika engaged a job-application coach this year.
+
+Bei der Vorbereitung auf Vorstellungsgespräche hat er einiges an Erfahrung einbringen.
+at the preparation for job.interviews have.IND|would he some of experience contribute
+In preparing for job interviews, he {contributed | would contribute} a good deal of experience.
+
+hat Benedikt sich für den Klinikbesuch eine Begleitperson gesucht.
+has Benedikt REFL for the clinic.visit a companion sought
+{Understandably | Possibly}, Benedikt looked for a companion for the clinic visit.
+
+Bei dem Besuch hat sie bei logistischen Herausforderungen geholfen.
+at the visit have.IND|would she with logistical challenges helped|help
+During the visit, she {helped | would help} with logistical challenges.
+
+hat Hanne für das kleine Theaterstück im Verein einen Statisten engagiert.
+has Hanne for the small play in.the club an extra hired
+{Indeed | Possibly}, Hanne hired an extra for the small play at the club.
+
+Während des Stücks hat er bei den Szenenübergängen geholfen, den Vorhang zu bedienen.
+during the play have.IND|would he at the scene.changes helped|help the curtain to operate
+During the play, he {helped | would help} operate the curtain at the scene changes.
+
+hat Julius für den Kinderbereich beim Straßenfest eine Aufsichtsperson eingesetzt.
+has Julius for the children's.area at.the street.party a supervisor appointed
+{Understandably | Possibly}, Julius appointed a supervisor for the children's area at the street party.
+
+Während des Festes hat sie für die Bespaßung und Sicherheit der Kinder gesorgt.
+during the party have.IND|would she for the entertainment and safety of.the children cared|care
+During the party, she {took | would take} care of the children's entertainment and safety.
+
+hat Esma sich zur Unterstützung einen Umzugshelfer geholt.
+has Esma REFL to.the support a moving.helper got
+{Luckily | Possibly}, Esma got a moving helper for support.
+
+Während des Umzugs hat er ohne große Mühe sichergestellt, dass alle zerbrechlichen Gegenstände sicher verpackt sind.
+during the move have.IND|would he without great effort ensured|ensure that all fragile items safely packed are
+During the move, he {ensured | would ensure} without much effort that all fragile items are safely packed.
+
+hat Patrick für das Altenheim eine Einkaufshilfe organisiert.
+has Patrick for the retirement.home a shopping.helper organized
+{As expected | Possibly}, Patrick organized a shopping helper for the retirement home.
+
+Nach dem Einkaufen hat sie beim Einräumen der Sachen geholfen.
+after the shopping have.IND|would she at.the putting.away of.the things helped|help
+After the shopping, she {helped | would help} put the things away.
+
+hat Nadia für den Ausflug am Wochenende einen Fahrer gebucht.
+has Nadia for the trip at.the weekend a driver booked
+{Understandably | Possibly}, Nadia booked a driver for the trip at the weekend.
+
+Während der Fahrt hat er für einen reibungslosen Ablauf gesorgt.
+during the ride have.IND|would he for a smooth process cared|care
+During the ride, he {ensured | would ensure} that everything ran smoothly.
+
+hat Lennart für den Frühjahrsputz im Hof eine Gartenhilfe beauftragt.
+has Lennart for the spring.cleaning in.the yard a garden.helper engaged
+{Indeed | Maybe}, Lennart engaged a garden helper for the spring cleaning in the yard.
+
+Vor dem Sommer hat sie alle wuchernded Pflanzen zurückgeschnitten.
+before the summer have.IND|would she all rampant plants cut.back|cut.back
+Before the summer, she {cut back | would cut back} all the overgrown plants.
+
+hat Alicia für das Jubiläum ihrer Eltern einen DJ engagiert.
+has Alicia for the anniversary of.her parents a DJ hired
+{Strangely | Possibly}, Alicia hired a DJ for her parents' anniversary.
+
+Vor der Feier hat er sich mit ihr abgestimmt, um eine Playlist zu erstellen.
+before the party have.IND|would he REFL with her coordinated|coordinate in.order a playlist to create
+Before the party, he {coordinated | would coordinate} with her to create a playlist.
+
+hat Simon sich für sein Homeoffice eine Ergonomieberaterin geholt.
+has Simon REFL for his home.office an ergonomics.consultant got
+{Indeed | Possibly}, Simon got an ergonomics consultant for his home office.
+
+Bei der Beratung hat sie ihm Tipps zur richtigen Haltung gegeben.
+at the consultation have.IND|would she him tips to.the right posture given|give
+During the consultation, she {gave | would give} him tips on correct posture.
+
+hat Verena sich einen Webdesigner gesucht.
+has Verena REFL a web.designer sought
+{Surprisingly | Maybe}, Verena looked for a web designer.
+
+Bei der Umsetzung hat er eine moderne Seite entworfen.
+at the implementation have.IND|would he a modern site designed|design
+In the implementation, he {designed | would design} a modern website.
+
+hat Ruben zur Prüfungsvorbereitung eine Nachhilfelehrerin engagiert.
+has Ruben to.the exam.preparation a tutor hired
+{Luckily | Possibly}, Ruben hired a tutor to prepare for his exams.
+
+Bei jeder Sitzung hat sie den Lernstoff strukturiert aufgearbeitet.
+at every session have.IND|would she the material structured prepared|prepare
+In every session, she {prepared | would prepare} the material in a structured way.
+
+hat Olivia für ihr Start-up einen Marketingexperten engagiert.
+has Olivia for her start-up a marketing.expert hired
+{Understandably | Possibly}, Olivia hired a marketing expert for her start-up.
+
+In den Meetings hat er Strategien zur Kundengewinnung präsentiert.
+in the meetings have.IND|would he strategies to.the customer.acquisition presented|present
+In the meetings, he {presented | would present} strategies for acquiring customers.
+
+hat Christoph eine Sprachtrainerin für Business-Englisch engagiert.
+has Christoph a language.trainer for business.English hired
+{Luckily | Possibly}, Christoph hired a language trainer for business English.
+
+Im Unterricht hat sie wichtige Redewendungen und Begriffe erklärt.
+in.the class have.IND|would she important phrases and terms explained|explain
+In class, she {explained | would explain} important phrases and terms.
+
+# ---------------- Fillers ----------------
+Zum Glück hat Julia keine Polizeibeamten mehr im Gebäude gesehen.
+to.the luck has Julia no police.officers anymore in.the building seen
+Luckily, Julia didn't see any police officers in the building anymore.
+
+Diesen Morgen hatten sie ihre Ermittlungen bereits abgeschlossen.
+this morning had they their investigations already completed
+This morning, they had already completed their investigations.
+
+Anscheinend war Alexander letzten Dienstag bei einem Chiropraktiker.
+apparently was Alexander last Tuesday at a chiropractor
+Apparently, Alexander went to a chiropractor last Tuesday.
+
+Seit ein paar Monaten hat er Probleme mit seiner Schulter.
+since a few months has he problems with his shoulder
+He has had problems with his shoulder for a few months.
+
+Jessica ist gerade dabei, einen neuen Personalmanager einzustellen.
+Jessica is currently at.it a new HR.manager to.hire
+Jessica is in the process of hiring a new HR manager.
+
+Nach den Ereignissen im letzten Jahr muss das Unternehmen dringend mehr Personal einstellen.
+after the events in.the last year must the company urgently more staff hire
+After last year's events, the company urgently needs to hire more staff.
+
+Emmanuel sucht momentan nach einem neuen Data Scientist für sein Team.
+Emmanuel searches currently for a new data scientist for his team
+Emmanuel is currently looking for a new data scientist for his team.
+
+Da die Firma immer weiter wächst, können sie nicht mehr alles alleine stemmen.
+since the company ever further grows can they not anymore everything alone manage
+Since the company keeps growing, they can't manage everything on their own anymore.
+
+Leider wird Susanna für die Veranstaltung keinen Musiker anfragen.
+unfortunately will Susanna for the event no musician ask
+Unfortunately, Susanna won't ask a musician for the event.
+
+Wegen Budgetkürzungen muss sie sich etwas anderes überlegen.
+because.of budget.cuts must she REFL something else think.of
+Because of budget cuts, she has to think of something else.
+
+Überraschenderweise wird Christian am Montag zu einem Physiotherapeuten gehen.
+surprisingly will Christian on.the Monday to a physiotherapist go
+Surprisingly, Christian will go to a physiotherapist on Monday.
+
+Seit seinem Marathonlauf hat ihn sein Knie immer wieder geplagt.
+since his marathon.run has him his knee always again troubled
+Since his marathon, his knee has troubled him again and again.
+
+Tatsächlich hat Tabea vor dem Gerichtsgebäude keine Reporter gesehen.
+indeed has Tabea in.front.of the courthouse no reporters seen
+Indeed, Tabea didn't see any reporters in front of the courthouse.
+
+Nachdem das Urteil verkündet wurde, war er offenbar in großer Eile verschwunden.
+after the verdict announced was was he apparently in great haste disappeared
+After the verdict was announced, he had apparently disappeared in great haste.
+
+Charlotte hat beschlossen, heute von zu Hause aus zu arbeiten.
+Charlotte has decided today from at home out to work
+Charlotte has decided to work from home today.
+
+Nach dem Sturm letzte Nacht hielten sie die Straßen für zu gefährlich.
+after the storm last night held they the roads for too dangerous
+After the storm last night, they considered the roads too dangerous.
+
+Leider hat Samuel Maria nicht zur Weihnachtsfeier eingeladen.
+unfortunately has Samuel Maria not to.the Christmas.party invited
+Unfortunately, Samuel didn't invite Maria to the Christmas party.
+
+Auf der Party selbst hat sie dann viel zu viel getrunken.
+at the party itself has she then much too much drunk
+At the party itself, she then drank far too much.
+
+Mein Sohn gerät beim Spielen oft in Streit.
+my son gets at.the playing often into argument
+My son often gets into arguments while playing.
+
+Beim Mittagessen wirft sie regelmäßig mit Essen nach ihm.
+at.the lunch throws she regularly with food at him
+At lunch, she regularly throws food at him.
+
+Stella wollte nicht zum Gesangsunterricht gehen.
+Stella wanted not to.the singing.lesson go
+Stella didn't want to go to her singing lesson.
+
+Letzte Woche hat sie sie dafür getadelt, dass sie zu wenig geübt hat.
+last week has she her for.it scolded that she too little practised has
+Last week, she scolded her for practising too little.
+
+Zum Glück hat Mia die Sekretärin nicht entlassen.
+to.the luck has Mia the secretary not dismissed
+Luckily, Mia didn't dismiss the secretary.
+
+Am Morgen hat sie dann ihre Sachen gepackt.
+at.the morning has she then her things packed
+In the morning, she then packed her things.
+
+Sarah hat neulich mit ihren Eltern gesprochen.
+Sarah has recently with her parents spoken
+Sarah recently talked to her parents.
+
+Seit ihrem Schulabschluss gibt er ihr ständig Ratschläge.
+since her graduation gives he her constantly advice
+Since her graduation, he has constantly been giving her advice.
+
+Laura war letzte Woche bei einer Beerdigung.
+Laura was last week at a funeral
+Laura was at a funeral last week.
+
+Traurigerweise war er erst 55 Jahre alt, als er starb.
+sadly was he only 55 years old when he died
+Sadly, he was only 55 years old when he died.
+
+Logischerweise nimmt Aron gerade Schwimmunterricht.
+logically takes Aron currently swimming.lessons
+Logically, Aron is currently taking swimming lessons.
+
+Nachdem er den Kraulstil gemeistert hat, zeigt sie ihm nun das Brustschwimmen.
+after he the crawl mastered has shows she him now the breaststroke
+Now that he has mastered the crawl, she is showing him the breaststroke.
+
+Überraschenderweise ist Jana gestern zu zwei verschiedenen Ärzten gegangen.
+surprisingly is Jana yesterday to two different doctors gone
+Surprisingly, Jana went to two different doctors yesterday.
+
+Mit Widerwillen hat er ihr schließlich Antibiotika verschrieben.
+with reluctance has he her finally antibiotics prescribed
+Reluctantly, he finally prescribed her antibiotics.
+
+Julia hat vergessen, einen Protokollanten einzuladen.
+Julia has forgotten a minute.taker to.invite
+Julia forgot to invite a minute-taker.
+
+Bei der Sitzung wird er sämtliche Details notieren.
+at the meeting will he all details note.down
+At the meeting, he will note down all the details.
+
+Wahrscheinlich wird Vera morgen von zu Hause aus arbeiten.
+probably will Vera tomorrow from at home out work
+Vera will probably work from home tomorrow.
+
+Wegen dem extremen Frost letzte Nacht hielt er die Straßen für zu gefährlich.
+because.of the extreme frost last night held he the roads for too dangerous
+Because of the extreme frost last night, he considered the roads too dangerous.
+
+Sophia hat Diana nicht als Buchhalterin eingestellt.
+Sophia has Diana not as accountant hired
+Sophia didn't hire Diana as an accountant.
+
+Viele Leute behaupteten, er habe oft Fehler bei Buchungen gemacht.
+many people claimed he have.SBJV often mistakes at bookings made
+Many people claimed that he often made mistakes with bookings.
+
+Leider hat Jarik sich diesmal nicht für den Marathon angemeldet.
+unfortunately has Jarik REFL this.time not for the marathon registered
+Unfortunately, Jarik didn't register for the marathon this time.
+
+Nach einigem Überlegen entschied sie, dass er nicht genug dafür trainiert hatte.
+after some deliberation decided she that he not enough for.it trained had
+After some deliberation, she decided that he hadn't trained enough for it.
+
+Am Ende hat Olivia beschlossen, nach der Arbeit einkaufen zu gehen.
+at.the end has Olivia decided after the work shopping to go
+In the end, Olivia decided to go shopping after work.
+
+Nach einem anstrengenen Tag wollte er sich ein leckeres Essen kochen.
+after an exhausting day wanted he REFL a tasty meal cook
+After an exhausting day, he wanted to cook himself a tasty meal.
+
+Stephanie sucht eine neue stellvertretende Leitung.
+Stephanie seeks a new deputy head
+Stephanie is looking for a new deputy head.
+
+Aufgrund des schnellen Wachstums fürchtet er, das Pensum nicht mehr alleine bewältigen zu können.
+due.to the rapid growth fears he the workload not anymore alone manage to be.able
+Because of the rapid growth, he fears that he can no longer manage the workload alone.
+
+Bedauerlicherweise wird James dieses Jahr nicht an der Konferenz teilnehmen.
+regrettably will James this year not at the conference participate
+Regrettably, James won't attend the conference this year.
+
+Nach unerwarteten Ausgaben im letzten Quartal konnte sie sich keine weiteren Reisen leisten.
+after unexpected expenses in.the last quarter could she REFL no further trips afford
+After unexpected expenses in the last quarter, she couldn't afford any more trips.
+
+Am Ende hat Tim beschlossen, seinen Yogakurs abzubrechen.
+at.the end has Tim decided his yoga.class to.quit
+In the end, Tim decided to quit his yoga class.
+
+Seitdem der Stundenplan geändert wurde, fühlt sie sich dort nicht mehr richtig aufgehoben.
+since the timetable changed was feels she REFL there not anymore really at.home
+Since the timetable was changed, she no longer really feels at home there.

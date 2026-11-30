@@ -1,0 +1,59 @@
+%!TEX root = hypothetical-anaphora-handout.tex
+
+%=============================================================
+%=========================== fonts ===========================
+
+\usepackage{euler}
+\usepackage{xunicode,xltxtra, polyglossia}
+\usepackage{fontspec} %(include if mathspec is not loaded)
+\defaultfontfeatures{Mapping=tex-text, Ligatures=TeX}
+\setmainfont[Scale=MatchLowercase,Mapping=tex-text, SmallCapsFeatures={Letters=SmallCaps}]{Arial}
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Optima}
+\setmonofont[Scale=MatchLowercase]{Andale Mono}
+\newfontfamily\opt{Optima}
+
+
+%=============================================================
+%=================== page geom + layout ======================
+
+\usepackage[margin = 1in]{geometry}
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\usepackage{titling}
+\pretitle{\begin{center}\opt\Large\bfseries}  % Title font style
+\posttitle{\end{center}}
+\clubpenalty10000
+\widowpenalty10000
+\usepackage{multicol}
+\usepackage{framed}
+
+
+%=============================================================
+%=================== text + punctuation ======================
+\setdefaultlanguage[variant=american]{english}
+\RequirePackage{hyphenat}
+\usepackage{csquotes}
+\newcommand{\caps}[1]{{\footnotesize  \MakeUppercase{#1}}}
+
+%=============================================================
+%======================= references ==========================
+
+\usepackage[round]{natbib}
+\newcommand{\posscite}[1]{\citeauthor{#1}'s (\citeyear{#1})}
+
+
+%=============================================================
+%================= ling packages + drawing ===================
+
+\usepackage{linguex}
+\renewcommand{\firstrefdash}{}%
+\usepackage{drs} % for rendering DRS-boxes
+\renewcommand\drsboxalignh{l} % drs option
+\usepackage[dvipsnames]{xcolor}
+\definecolor{green}{HTML}{009E73}
+\definecolor{pink}{HTML}{CC79A7}
+\usepackage{setspace} % for adjusting line spacing
+\usepackage{booktabs}
+\usepackage{multirow}

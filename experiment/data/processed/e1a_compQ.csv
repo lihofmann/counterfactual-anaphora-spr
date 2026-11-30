@@ -1,0 +1,961 @@
+Subj,ItemNo,antType,pronCont,Correct,Question,Answer
+1,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+1,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+1,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+1,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+1,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+1,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+1,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+1,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+1,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+1,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+1,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+1,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+1,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+1,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+1,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+1,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+2,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+2,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+2,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+2,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+2,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+2,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+2,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+2,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+2,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+2,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+2,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+2,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+2,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+2,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+2,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+2,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+3,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+3,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+3,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+3,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+3,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+3,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+3,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+3,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+3,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+3,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+3,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+3,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+3,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+3,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+3,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+3,1,NI,hypothetical,0,Für welche Stelle hat Nina niemanden eingestellt?,Büromanager/in
+4,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+4,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+4,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+4,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+4,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+4,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+4,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+4,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+4,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+4,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+4,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+4,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+4,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+4,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+4,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+4,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+5,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+5,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+5,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+5,11,name,factual,NA,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,NULL
+5,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+5,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+5,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+5,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+5,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+5,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+5,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+5,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+5,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+5,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+5,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+5,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+6,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+6,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+6,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+6,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+6,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+6,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+6,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+6,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+6,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+6,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+6,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+6,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+6,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+6,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+6,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+6,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+7,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+7,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+7,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+7,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+7,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+7,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+7,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+7,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+7,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+7,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+7,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+7,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+7,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+7,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+7,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+7,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+8,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+8,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+8,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+8,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+8,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+8,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+8,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+8,7,NI,factual,NA,Warum hat Hannah keinen Komplizen rekrutiert?,NULL
+8,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+8,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+8,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+8,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+8,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+8,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+8,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+8,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+9,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+9,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+9,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+9,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+9,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+9,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+9,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+9,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+9,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+9,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+9,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+9,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+9,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+9,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+9,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+9,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+10,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+10,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+10,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+10,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+10,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+10,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+10,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+10,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+10,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+10,14,NI,factual,0,Wer hat keine Putzfrau angeheuert?,David
+10,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+10,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+10,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+10,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+10,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+10,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+11,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+11,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+11,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+11,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+11,12,NI,factual,NA,Was hat Reinhard nicht gefunden?,NULL
+11,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+11,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+11,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+11,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+11,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+11,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+11,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+11,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+11,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+11,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+11,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+12,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+12,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+12,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+12,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+12,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+12,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+12,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+12,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+12,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+12,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+12,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+12,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+12,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+12,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+12,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+12,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+13,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+13,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+13,1,NI,hypothetical,0,Für welche Stelle hat Nina niemanden eingestellt?,Büromanager/in
+13,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+13,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+13,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+13,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+13,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+13,14,name,factual,0,Wer hat Karla nicht angeheuert?,David
+13,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+13,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+13,10,name,factual,0,Wen hat Anton nicht adoptiert?,Max
+13,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+13,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+13,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+13,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+14,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+14,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+14,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+14,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+14,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+14,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+14,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+14,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+14,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+14,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+14,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+14,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+14,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+14,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+14,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+14,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+15,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+15,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+15,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+15,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+15,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+15,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+15,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+15,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+15,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+15,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+15,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+15,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+15,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+15,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+15,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+15,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+16,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+16,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+16,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+16,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+16,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+16,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+16,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+16,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+16,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+16,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+16,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+16,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+16,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+16,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+16,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+16,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+17,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+17,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+17,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+17,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+17,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+17,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+17,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+17,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+17,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+17,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+17,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+17,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+17,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+17,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+17,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+17,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+18,2,name,factual,0,Warum hat Benjamin keine neue Auszubildende angenommen?,Schlechte Bewerbungen
+18,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+18,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+18,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+18,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+18,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+18,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+18,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+18,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+18,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+18,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+18,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+18,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+18,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+18,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+18,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+19,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+19,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+19,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+19,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+19,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+19,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+19,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+19,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+19,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+19,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+19,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+19,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+19,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+19,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+19,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+19,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+20,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+20,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+20,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+20,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+20,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+20,3,NI,factual,NA,Wann hat er zu viel Druck gemacht?,NULL
+20,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+20,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+20,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+20,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+20,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+20,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+20,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+20,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+20,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+20,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+21,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+21,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+21,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+21,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+21,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+21,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+21,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+21,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+21,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+21,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+21,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+21,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+21,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+21,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+21,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+21,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+22,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+22,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+22,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+22,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+22,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+22,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+22,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+22,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+22,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+22,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+22,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+22,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+22,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+22,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+22,14,name,factual,0,Wer hat Karla nicht angeheuert?,David
+22,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+23,4,NI,hypothetical,NA,Warum hat Martin keinen Geldgeberin akquiriert?,NULL
+23,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+23,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+23,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+23,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+23,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+23,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+23,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+23,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+23,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+23,12,NI,hypothetical,0,Was hat Reinhard nicht gefunden?,einen Freund
+23,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+23,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+23,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+23,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+23,1,name,factual,0,Für welche Stelle hat Nina David nicht eingestellt?,Büromanager/in
+24,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+24,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+24,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+24,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+24,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+24,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+24,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+24,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+24,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+24,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+24,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+24,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+24,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+24,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+24,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+24,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+25,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+25,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+25,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+25,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+25,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+25,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+25,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+25,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+25,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+25,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+25,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+25,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+25,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+25,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+25,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+25,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+26,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+26,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+26,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+26,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+26,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+26,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+26,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+26,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+26,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+26,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+26,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+26,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+26,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+26,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+26,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+26,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+27,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+27,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+27,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+27,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+27,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+27,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+27,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+27,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+27,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+27,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+27,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+27,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+27,16,name,hypothetical,0,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,vor Beginn des Projekts
+27,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+27,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+27,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+28,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+28,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+28,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+28,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+28,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+28,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+28,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+28,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+28,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+28,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+28,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+28,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+28,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+28,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+28,14,NI,hypothetical,0,Wer hat keine Putzfrau angeheuert?,David
+28,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+29,4,NI,factual,0,Warum hat Martin keinen Geldgeberin akquiriert?,ein persönlicher Konflikt
+29,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+29,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+29,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+29,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+29,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+29,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+29,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+29,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+29,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+29,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+29,14,name,factual,0,Wer hat Karla nicht angeheuert?,David
+29,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+29,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+29,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+29,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+30,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+30,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+30,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+30,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+30,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+30,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+30,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+30,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+30,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+30,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+30,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+30,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+30,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+30,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+30,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+30,14,NI,hypothetical,0,Wer hat keine Putzfrau angeheuert?,David
+31,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+31,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+31,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+31,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+31,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+31,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+31,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+31,11,name,factual,0,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,unzureichender Büroraum
+31,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+31,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+31,14,NI,hypothetical,0,Wer hat keine Putzfrau angeheuert?,David
+31,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+31,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+31,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+31,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+31,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+32,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+32,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+32,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+32,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+32,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+32,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+32,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+32,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+32,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+32,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+32,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+32,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+32,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+32,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+32,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+32,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+33,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+33,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+33,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+33,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+33,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+33,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+33,16,name,hypothetical,0,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,vor Beginn des Projekts
+33,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+33,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+33,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+33,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+33,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+33,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+33,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+33,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+33,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+34,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+34,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+34,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+34,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+34,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+34,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+34,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+34,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+34,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+34,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+34,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+34,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+34,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+34,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+34,10,name,factual,0,Wen hat Anton nicht adoptiert?,Max
+34,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+35,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+35,4,NI,factual,NA,Warum hat Martin keinen Geldgeberin akquiriert?,NULL
+35,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+35,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+35,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+35,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+35,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+35,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+35,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+35,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+35,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+35,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+35,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+35,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+35,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+35,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+36,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+36,1,NI,factual,0,Für welche Stelle hat Nina niemanden eingestellt?,Büromanager/in
+36,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+36,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+36,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+36,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+36,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+36,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+36,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+36,14,NI,hypothetical,0,Wer hat keine Putzfrau angeheuert?,David
+36,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+36,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+36,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+36,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+36,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+36,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+37,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+37,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+37,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+37,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+37,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+37,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+37,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+37,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+37,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+37,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+37,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+37,14,name,hypothetical,0,Wer hat Karla nicht angeheuert?,David
+37,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+37,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+37,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+37,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+38,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+38,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+38,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+38,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+38,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+38,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+38,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+38,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+38,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+38,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+38,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+38,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+38,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+38,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+38,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+38,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+39,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+39,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+39,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+39,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+39,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+39,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+39,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+39,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+39,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+39,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+39,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+39,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+39,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+39,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+39,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+39,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+40,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+40,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+40,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+40,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+40,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+40,11,name,factual,NA,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,NULL
+40,1,NI,factual,0,Für welche Stelle hat Nina niemanden eingestellt?,Büromanager/in
+40,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+40,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+40,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+40,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+40,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+40,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+40,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+40,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+40,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+41,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+41,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+41,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+41,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+41,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+41,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+41,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+41,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+41,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+41,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+41,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+41,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+41,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+41,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+41,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+41,12,NI,factual,0,Was hat Reinhard nicht gefunden?,einen Freund
+42,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+42,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+42,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+42,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+42,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+42,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+42,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+42,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+42,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+42,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+42,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+42,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+42,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+42,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+42,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+42,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+43,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+43,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+43,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+43,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+43,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+43,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+43,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+43,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+43,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+43,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+43,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+43,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+43,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+43,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+43,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+43,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+44,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+44,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+44,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+44,14,name,hypothetical,0,Wer hat Karla nicht angeheuert?,David
+44,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+44,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+44,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+44,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+44,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+44,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+44,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+44,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+44,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+44,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+44,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+44,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+45,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+45,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+45,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+45,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+45,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+45,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+45,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+45,16,name,factual,0,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,vor Beginn des Projekts
+45,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+45,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+45,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+45,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+45,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+45,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+45,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+45,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+46,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+46,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+46,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+46,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+46,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+46,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+46,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+46,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+46,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+46,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+46,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+46,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+46,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+46,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+46,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+46,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+47,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+47,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+47,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+47,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+47,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+47,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+47,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+47,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+47,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+47,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+47,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+47,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+47,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+47,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+47,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+47,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+48,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+48,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+48,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+48,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+48,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+48,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+48,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+48,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+48,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+48,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+48,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+48,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+48,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+48,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+48,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+48,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+49,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+49,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+49,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+49,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+49,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+49,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+49,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+49,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+49,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+49,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+49,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+49,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+49,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+49,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+49,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+49,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+50,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+50,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+50,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+50,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+50,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+50,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+50,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+50,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+50,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+50,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+50,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+50,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+50,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+50,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+50,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+50,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+51,15,name,hypothetical,1,Wobei hätte Tobias Sarah helfen können?,Karriereentscheidungen
+51,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+51,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+51,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+51,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+51,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+51,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+51,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+51,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+51,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+51,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+51,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+51,14,name,factual,0,Wer hat Karla nicht angeheuert?,David
+51,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+51,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+51,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+52,15,name,factual,1,Wobei hat Tobias Sarah helfen können?,Karriereentscheidungen
+52,3,name,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+52,16,name,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+52,12,name,hypothetical,1,Wen hat Reinhard nicht gefunden?,Rebecca
+52,2,NI,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+52,7,name,factual,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+52,1,NI,factual,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+52,14,NI,hypothetical,1,Wer hat keine Putzfrau angeheuert?,Daniel
+52,10,NI,hypothetical,1,Wen hat Anton nicht adoptiert?,eine Tochter
+52,8,name,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+52,9,NI,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+52,6,NI,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+52,5,NI,factual,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+52,4,name,hypothetical,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+52,13,NI,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+52,11,name,factual,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+53,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+53,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+53,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+53,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+53,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+53,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+53,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+53,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+53,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+53,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+53,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+53,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+53,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+53,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+53,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+53,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+54,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+54,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+54,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+54,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+54,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+54,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+54,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+54,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+54,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+54,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+54,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+54,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+54,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+54,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+54,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+54,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+55,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+55,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+55,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+55,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+55,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+55,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+55,14,name,hypothetical,0,Wer hat Karla nicht angeheuert?,David
+55,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+55,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+55,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+55,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+55,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+55,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+55,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+55,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+55,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+56,7,name,hypothetical,1,Warum hat Hannah Tristan nicht rekrutiert?,Zu risikoreich
+56,3,name,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+56,4,NI,factual,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+56,2,name,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+56,13,NI,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+56,10,name,factual,1,Wen hat Anton nicht adoptiert?,Melissa
+56,5,NI,hypothetical,1,Warum hat Daria keinen Hausmeister eingestellt?,Lärmschutzüberlegungen
+56,12,NI,factual,1,Was hat Reinhard nicht gefunden?,eine Freudin
+56,16,NI,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+56,8,NI,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+56,1,NI,hypothetical,1,Für welche Stelle hat Nina niemanden eingestellt?,Assistenz
+56,15,name,hypothetical,NA,Wobei hätte Tobias Sarah helfen können?,NULL
+56,11,name,hypothetical,1,Was war das Problem bei der Auswahl von Alexander als Projektmanager?,seine Aufgaben
+56,9,NI,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+56,6,name,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+56,14,name,factual,1,Wer hat Karla nicht angeheuert?,Daniel
+57,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+57,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+57,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+57,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+57,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+57,14,NI,factual,0,Wer hat keine Putzfrau angeheuert?,David
+57,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+57,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+57,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+57,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+57,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+57,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+57,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+57,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+57,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+57,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+58,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+58,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+58,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+58,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+58,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+58,16,name,factual,0,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,vor Beginn des Projekts
+58,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+58,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+58,10,NI,factual,0,Wen hat Anton nicht adoptiert?,einen Sohn
+58,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+58,14,NI,factual,0,Wer hat keine Putzfrau angeheuert?,David
+58,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+58,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+58,13,name,hypothetical,0,Wo hätte er über den Wettbewerb gepostet?,Auf Facebook
+58,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+58,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+59,4,NI,hypothetical,1,Warum hat Martin keinen Geldgeberin akquiriert?,finanzielle Erwägungen
+59,5,name,factual,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+59,3,NI,factual,1,Wann hat er zu viel Druck gemacht?,In arbeitsreichen Zeiten
+59,12,NI,hypothetical,1,Was hat Reinhard nicht gefunden?,eine Freudin
+59,8,NI,hypothetical,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+59,7,NI,factual,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+59,13,name,factual,1,Wo hat er über den Wettbewerb gepostet?,Auf Twitter
+59,15,NI,factual,1,Wobei hat der Mentor Sarah helfen können?,Karriereentscheidungen
+59,14,name,hypothetical,1,Wer hat Karla nicht angeheuert?,Daniel
+59,2,name,hypothetical,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+59,1,name,factual,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+59,16,NI,hypothetical,1,Wann hätte sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+59,11,NI,factual,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+59,9,name,factual,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+59,6,name,hypothetical,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+59,10,name,hypothetical,1,Wen hat Anton nicht adoptiert?,Melissa
+60,12,name,factual,1,Wen hat Reinhard nicht gefunden?,Rebecca
+60,5,name,hypothetical,1,Warum hat Daria Johannes nicht eingestellt?,Lärmschutzüberlegungen
+60,2,NI,factual,1,Warum hat Benjamin keine neue Auszubildende angenommen?,Umstrukturierung
+60,16,name,factual,1,Wann hat sie zu viele Teams gleichzeitig koordinieren müssen?,In der Hochphase des Projekts
+60,14,NI,factual,1,Wer hat keine Putzfrau angeheuert?,Daniel
+60,10,NI,factual,1,Wen hat Anton nicht adoptiert?,eine Tochter
+60,7,NI,hypothetical,1,Warum hat Hannah keinen Komplizen rekrutiert?,Zu risikoreich
+60,4,name,factual,1,Warum hat Martin Johanna nicht akquiriert?,finanzielle Erwägungen
+60,8,name,factual,1,Was für eine Behandlung wünscht sich Leo?,Ganzheitliche Medizin
+60,9,name,hypothetical,1,Was für ein Gewerbe hat Kathi?,Nachhilfe-Nebengewerbe
+60,15,NI,hypothetical,1,Wobei hätte der Mentor Sarah helfen können?,Karriereentscheidungen
+60,11,NI,hypothetical,1,Was war das Problem bei der Auswahl eines Projektmanagers?,seine Aufgaben
+60,13,name,hypothetical,1,Wo hätte er über den Wettbewerb gepostet?,Auf Twitter
+60,6,NI,factual,1,Warum ist Michaels Tagesrhythmus mit einer Beziehung schwer vereinbar?,Schichtarbeit
+60,1,name,hypothetical,1,Für welche Stelle hat Nina David nicht eingestellt?,Assistenz
+60,3,NI,hypothetical,1,Wann hätte er zu viel Druck gemacht?,In arbeitsreichen Zeiten

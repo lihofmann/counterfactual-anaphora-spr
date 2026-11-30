@@ -1,0 +1,221 @@
+
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+
+%% document settings
+\documentclass[11pt, letterpaper]{article}
+
+% FONTS
+  \usepackage{xunicode,xltxtra, polyglossia}
+  \usepackage{fontspec} %(include if mathspec is not loaded)
+  \defaultfontfeatures{Mapping=tex-text, Ligatures=TeX}
+  \setmainfont[Scale=MatchLowercase,Mapping=tex-text, SmallCapsFeatures={Letters=SmallCaps}]{Arial}
+
+  \usepackage[dvipsnames]{xcolor}
+
+
+% LAYOUT
+  \usepackage[margin = 1in]{geometry}
+  \usepackage{multicol}
+
+
+% punctuation
+    \setdefaultlanguage[variant=american]{english}
+    \usepackage{csquotes} % for quotation marks
+    \DeclareRobustCommand\dash{%
+      \unskip\nobreak\thinspace\textemdash\thinspace\ignorespaces}
+
+  % HYPHENATION RULES
+    \RequirePackage{hyphenat}
+    \hyphenation{
+      ana-ly-sis ana-ly-ses
+    }
+
+% bib
+    \usepackage[round]{natbib}
+    \newcommand{\posscite}[1]{\citeauthor{#1}'s (\citeyear{#1})}
+    \usepackage[colorlinks, hyperfootnotes=false]{hyperref}
+    \hypersetup{allcolors=MidnightBlue} 
+    \usepackage{cleveref}
+
+% ling
+  \usepackage{linguex}
+  \renewcommand{\firstrefdash}{}%
+  % more linguex options for referencing select examples without parentheses
+    \newif\ifparens\parensfalse
+    \makeatletter
+    \renewcommand{\theExNo}{\protect\theExLBr\arabic{ExNo}\protect\theExRBr}
+    \renewcommand{\theSubExNo}{%
+      \hbox{\if@noftnote\protect\theExLBr\Exarabic{ExNo}\firstrefdash
+          \Exalph{SubExNo}\protect\theExRBr
+        \else
+          \protect\theFnExLBr\Exroman{FnExNo}\firstrefdash%
+          \Exalph{SubExNo}\protect\theFnExRBr
+        \fi}}
+
+    \renewcommand{\theSubSubExNo}{%
+      \hbox{\if@noftnote\protect\theExLBr%
+              \Exarabic{ExNo}\firstrefdash\Exalph{SubExNo}\secondrefdash
+                 \Exroman{SubSubExNo}\protect\theExRBr%
+        \else\protect\theFnExLBr\Exroman{FnExNo}\firstrefdash
+                  \Exalph{SubExNo}\secondrefdash\Exarabic{SubSubExNo}\protect\theFnExRBr\fi}}%
+    \makeatother
+    \renewcommand\theExLBr{\ifparens\else(\fi}
+    \renewcommand\theExRBr{\ifparens\else)\fi}
+    \newcommand\pref[1]{{\parenstrue\ref{#1}}}
+    \newcommand{\caps}[1]{{\scriptsize \MakeUppercase{#1}}}
+
+% figures
+  \usepackage{subfig}
+
+% spacing
+  \parindent=1.1em
+
+\begin{document}
+  \Exlabelsep=.7em
+  \SubExleftmargin=1.7em
+  \Extopsep=.2em
+  \linespread{0.95}
+
+\phantom.\vspace{-2.5\baselineskip}
+\begin{center}
+  {\large \bf Processing anaphora in negated and hypothetical discourse}  
+\end{center}
+\vspace{-.4\baselineskip}
+\normalsize
+  \noindent Much psycholinguistic work has asked how mental representations of discourse influence the resolution of anaphora. Here, we draw on insights from formal semantics about anaphora with negated and hypothetical antecedents [1-4], to study how representations of veridicality shape this process. For instance, it is well-established that negated indefinites are semantically inaccessible antecedents for pronouns in veridical indicative contexts [5], as in \ref{ex:neg-ver}. Evidence from reading suggests that accessibility affects the processing of anaphora early on, ruling out discourse-inaccessible antecedents for pronoun resolution [6]. But negative antecedents are not categorically excluded, and may become accessible in cases like \ref{ex:neg-hyp}, where pronouns appear under modals that introduce a hypothetical scenario [5,7]. Since negated antecedents can support anaphora in principle, they cannot be eliminated from the search space for all anaphora. How the distinction between referents introduced in veridical vs. hypothetical scenarios is navigated during processing remains an open question, however. Prior work has found a general slowdown for hypothetical contexts with \emph{would} compared to veridical ones with \emph{will} [8], but the effect of veridicality on pronoun resolution has not been tested directly (findings are mixed for anaphoric definites; e.g.,  [9] reports slowdowns for hypothetical antecedents, and [10-11] reports null effects).
+  %
+  In line with previous work, two self-paced reading studies crossing antecedent and pronoun type show a processing cost associated with comprehending hypothetical scenarios. Crucially, however, our results show this cost does not arise when the preceding discourse involves only globally accessible antecedents, suggesting this cost may be caused specifically by (re-)accessing otherwise inaccessible antecedents.
+  
+\vspace{.1\baselineskip}
+  {\bf Exp1 (N=60)} used 32 two-sentence German narratives like \ref{ex:exp1}. The first sentence manipulated ANTecedent type, including either a negative indefinite (\caps{ni}; 3a-i) or a proper name (\caps{pn}; 3a-ii) embedded under negation. Names introduce a discourse referent accessible in any context, providing a baseline crucially lacking in previous work, against which to test antecedents only accessible in hypothetical contexts. The second sentence (target) manipulated PRONoun context, where an auxiliary created either a \caps{ver}idical or \caps{hyp}othetical context for the anaphoric pronoun. 
+  %
+  Stimuli were interspersed with 32 fillers, and comprehension questions ensured careful reading of both sentences. 
+  %
+  {\bf Results.} Log-transformed RTs on the auxiliary, pronoun and first spillover regions (Fig.~1) were analyzed using mixed effects models with fixed effects for ANT and PRON (both coded -0.5/0.5; Tab.1).
+  %
+  \textbf{(i) aux.} A significant ANTxPRON interaction emerged, with post-hoc comparisons revealing a slowdown in the \caps{ni, hyp} vs. \caps{ni, ver} condition ($t=-2.71$), but no significant difference among the \caps{pn} conditions ($t=0.85$).
+  %
+  Thus, with an \caps{ni} antecedent, a hypothetical auxiliary was read more slowly than a veridical one, possibly reflecting a processing cost for creating or re-accessing a representation of a hypothetical discourse context in which this antecedent is accessible.
+  %
+  \textbf{(ii) pro.} A main effect of PRON indicated longer RTs in \caps{hyp}othetical contexts, although post-hoc comparisons again suggested only the \caps{ni, ver} vs. \caps{ni, hyp} contrast was significant ($t=-2.85$), in line with the slowdown triggered by the \caps{hyp}othetical auxiliary with \caps{ni} antecedents.
+  %
+  \textbf{(iii) spill1.} A main effect of PRON in the opposite direction was found, with faster RTs in \caps{hyp} than \caps{ver} conditions, potentially due to the fact that antecedents of any veridicality are accessible in \caps{hyp}othetical but not \caps{ver}idical contexts. If the search for \caps{ver} is guided both by phi-features of the pronoun and veridicality, while that for \caps{hyp} pronouns is only guided by pronoun features, this slowdown may be due to gender-mismatching antecedents interfering less for \caps{hyp} pronouns.
+{\bf Exp2 (N=60)}
+  was a smaller pilot study using 24 narratives like \ref{ex:exp2}. All antecedents were indefinites appearing either in \caps{ver}idical or \caps{hyp}othetical contexts. Thus, \caps{hyp} ANTecedents were only accessible for subsequent PRONouns in \caps{hyp}othetical contexts, while \caps{ver} antecedents were accessible regardless of PRONoun context, as in Exp1. Therefore, if the RT effects in Exp1 were driven by semantic accessibility, a similar pattern should emerge in Exp2. Procedure and analyses were analogous to Exp1.
+  %
+\textbf{Results.}
+  Although data from Exp2 showed a pattern resembling Exp1, no significant effects emerged at the auxiliary or pronoun. \textbf{(iv) spill1.} Models again revealed a main effect of PRON, with faster RTs for \caps{hyp} than \caps{ver} PRONouns.
+  %
+  \textbf{(iv) spill2+3.} A surprising ANT x PRON interaction emerged, indicating slowdowns in \caps{ver ver} compared to \caps{ver hyp} conditions (spill2: $t=2.7$; spill3: $t=2.6$), but no significant differences among the \caps{hyp}othetical ANTecedent conditions. While the source of this effect is unclear, it may be an artifact of the particular items used given the small stimulus set, especially as it appears to emerge already before the auxiliary.
+
+   
+
+\vspace{.1\baselineskip} 
+{\bf In sum, } results from Exp1 showed early slowdowns for hypothetical scenarios triggered at the modal auxiliary. Because this slowdown reached significance only for \caps{NI}s and not \caps{PN}s, which introduce globally accessible discourse referents, we take this to index a cost associated with accessing discourse referents whose availability is restricted to hypothetical scenarios. This finding thus confirms that referents introduced by \caps{NI}s are distinguished from globally accessible ones in comprehenders' mental representations of discourse.  Although Exp2 showed a similar trend, it may have lacked the power to detect these early effects. We therefore plan to run a larger item set in future work.
+
+
+\break 
+\vspace{.1\baselineskip}
+
+\small{} 
+
+\ex. \label{ex:neg-ver} Paul doesn't have a daughter. \# You met her already. \z. 
+
+\ex. \label{ex:neg-hyp} Paul doesn't have a daughter. You would have met her already. \medskip \z. 
+
+\ex. \label{ex:exp1} % \textbf{Stimuli Exp1}
+    \ag.[a-i.]  \emph{Nora} \emph{hat} \emph{noch} \emph{\textbf{keinen Gewinner}} \emph{gekürt.}\\
+    Nora has still {no winner}.\caps{masc} chosen\\
+    \glt \lq Nora hasn't chosen a winner (masculine) yet.\rq \hfill \caps{Negative Indefinite} \smallskip 
+    \bg.[a-ii.] \emph{Nora} \emph{hat} \emph{\textbf{David}} \emph{nicht} \emph{zum} \emph{Gewinner} \emph{gekürt.}\\
+        Nora has David not as-the winner chosen\\
+        \glt \lq Nora hasn't chosen David as the winner yet.\rq \hfill \caps{Proper Name} \smallskip
+    \cg.[b.] {\emph{Heute} \emph{Morgen}} \{\textbf{\emph{hat}}/\textbf{\emph{hätte}}\}  \underline{\emph{er}} \emph{einen} \emph{langen} \emph{Post}  \emph{über} \emph{den} \emph{Wettbewerb} \emph{auf} \emph{Twitter} \emph{gepostet.}\\
+    {This morning} {\{has/would have\}} he a  long post about the competition on twitter posted.\\
+    \glt \lq This morning, he (would have) posted a long  post about the competition on twitter.\rq \medskip 
+\z. \z.
+
+\ex. \label{ex:exp2}% \textbf{Stimuli Exp2}
+  \ag.[a.]  \{\textbf{\emph{Zum Glück}}/\textbf{\emph{Eventuell}}\} \emph{hat} \emph{Benedikt} \emph{sich} \emph{für} \emph{den} \emph{Klinikbesuch} \underline{\emph{eine} \emph{Begleitperson}} \emph{gesucht.}\\
+       Luckily/Possibly has Ben \caps{refl} for the clinic-visit {an accompany-person} searched\\
+        \glt Luckily/Possibly, Ben arranged for someone to accompany him to the clinic.  \smallskip
+    \bg.[b-i.]  \emph{Bei} \emph{dem} \emph{Besuch} \textbf{\emph{hat}} \emph{sie} \emph{bei} \emph{logistischen} \emph{Herausforderungen} \emph{geholfen.}\\
+        At the visit have she with logistical challenges helped\\
+        \glt During the visit, they helped with logistical challenges.  \hfill \caps{veridical}\smallskip
+    \cg.[b-ii.] \emph{Bei} \emph{dem} \emph{Besuch} \textbf{\emph{würde}} \emph{sie} \emph{bei} \emph{logistischen} \emph{Herausforderungen} \emph{helfen.}\\
+        At the visit would she with logistical challenges help\\
+        \glt  During the visit, they would help with logistical challenges.  \hfill \caps{hypothetical}
+  \z. 
+
+
+\begin{figure}[h!]
+    \centering
+    \begin{minipage}{0.49\textwidth}
+        \includegraphics[width=\linewidth, height=3.5cm]{plot_e1a_new.png} 
+        \caption{\small RTs Exp1 across regions (errors bars represent SEs)}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.49\textwidth}
+        \includegraphics[width=\linewidth, height=3.5cm]{plot_e1b_new.png}
+        \caption{\small RTs Exp2 across regions (errors bars represent SEs)}
+    \end{minipage}
+\label{fig:test}
+\end{figure}
+
+
+\begin{table}[h]
+\resizebox{\textwidth}{!}{
+\centering
+  \begin{tabular}{|c|ccc|ccc|ccc||ccc|ccc|ccc|}
+  \hline
+  & \multicolumn{9}{c||}{ \textbf{Exp1}} & \multicolumn{9}{c|}{ \textbf{Exp2}}  \\
+  & \multicolumn{3}{c}{\small \emph{aux}} & \multicolumn{3}{c}{\small \emph{pro}} & \multicolumn{3}{c||}{\small \emph{spill 1}} & \multicolumn{3}{|c}{\small \emph{spill 1}} & \multicolumn{3}{c}{\small \emph{spill 2}} & \multicolumn{3}{c|}{\small \emph{spill 3}} \\
+   & \scriptsize Est. & \scriptsize (SE) & \scriptsize t-value & \scriptsize Est. & \scriptsize (SE) & \scriptsize t-value  & \scriptsize Est. & \scriptsize (SE) & \scriptsize t-value & \scriptsize Est. & \scriptsize (SE) & \scriptsize t-value  & \scriptsize Est. & \scriptsize (SE) & \scriptsize t-value & \scriptsize Est. & \scriptsize (SE) & \scriptsize t-value\\
+  \hline
+  \textbf{Intcpt}       &  2.49 &  .014 & 172 & 2.47 &  .012&  198 &  2.47&  .014 & 175 &   2.43&   .015& 159 &   2.45&  .017& 145 &  2.48 & .019 & 128 \\  
+    \textbf{Ant Type}&  .010 &  .006 &   1.63 & 0.01 &  .004 &    1.36 &  0.01 &  .004 &   1.44 &   .008&   .004&   1.67 &  -.001&  .005&  -0.11 & -.001 &  .006&  -0.31 \\ 
+    \textbf{Pro Type}& -.003 &  .005 &  -0.59 & \textbf{0.01} &  \textbf{.005}&    \textbf{2.89} & \textbf{-0.01}&  \textbf{.004} &  \textbf{-2.05} &  \textbf{-.016} &   \textbf{.004} &  \textbf{-3.33} &  -.006&  .005&  -1.34 & -.008 &  .006&  -1.36 \\ 
+    \textbf{AT x PT} &  \textbf{.021} &  \textbf{.01} &  \textbf{ 2.25} & 0.01 &  .008 &    0.94 &  0.01 &  .009 &   0.56 &   .007&   .010&   0.69 &   \textbf{.024}&  \textbf{.0108}&   \textbf{2.47} &  \textbf{.029} &  \textbf{.012} &   \textbf{2.39} \\
+  \hline
+  \end{tabular}
+  }
+\end{table}
+
+
+
+\vspace{.1\baselineskip}
+\noindent \textbf{References.}
+[1] \textbf{Krahmer \& Muskens (1995).} Negation and disjunction in DRT. \emph{JoS} 12(4):357–376.
+~\textbullet~
+[2] \textbf{Mandelkern (2022).} Witnesses. \emph{L\&P} 45(5):1091–1117.
+~\textbullet~
+[3] \textbf{Elliott (2023).} Disjunction in a predictive theory of anaphora. In D. Deng et al. (eds.), Dynamics in Logic and Language, pp. 76–98.
+~\textbullet~
+[4] \textbf{Hofmann (2025).} Anaphoric accessibility with flat update. \emph{S\&P,} 18(3).
+~\textbullet~
+[5] \textbf{Karttunen (1976).} Discourse referents. In J. McCawley (ed.), Notes from the Linguistic Underground, pp. 363–385.
+~\textbullet~
+[6] \textbf{Schmitz, Winkowski, Hoeks, Nouwen \& Dotlačil (2024).} Semantic accessibility and interference in pronoun resolution.
+\emph{Glossa Psycholing.}, 3(1).
+~\textbullet~
+[7] \textbf{Roberts (1987).} Modal subordination, anaphora and distributivity. PhD dissertation, UMass Amherst.
+~\textbullet~
+[8] \textbf{Dwivedi (1996).} Modality and discourse processing.
+\emph{McGill Working Papers in Ling.} 12(1):17–52.
+~\textbullet~
+[9] \textbf{Haviland \& Clark (1974).} What's new? Acquiring new information as a process in comprehension. \emph{J Verbal Learning Verbal Behav.}, 13(5):512–521. 
+~\textbullet~
+[10] \textbf{Delogu (2009).} Reference processes in intensional contexts.
+\emph{SuB 13 proceedings}, pp. 125–140.
+~\textbullet~
+[11] \textbf{Delogu, Vespignani \& Sanford (2010).}
+Effects of intensionality on sentence and discourse processing.
+\emph{JML}, 62(4).
+% ~\textbullet~
+% [12] \textbf{Sasaki (2021).}
+% \emph{Components of coherence.} PhD dissertation, UC Santa Cruz.
+% ~\textbullet~
+% [13] \textbf{Duff \& Altshuler (2024).} Reanalysis in discourse comprehension: Evidence from reading times. \emph{AC proceedings}, pp- pages 102–110.
+
+\end{document}

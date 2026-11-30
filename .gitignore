@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+*-concordance.tex
+cache/
+
+# knitr: .tex files generated from the .Rnw reports (the .Rnw and .pdf are kept)
+experiment/analysis/*.tex
+
+# Original PCIbex results with IP hashes and Prolific IDs: never publish.
+# The published version is experiment/data/raw/results-anonymized.csv.
+experiment/data/raw/results.csv
+
+# Paper: not published yet (to be added with the final version)
+paper/

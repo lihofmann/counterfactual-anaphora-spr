@@ -1,0 +1,175 @@
+
+%!TEX root = ELM-hypothetical-anaphora-poster.tex
+
+%% extra 
+
+% colors
+
+\definecolor{maintheme}{cmyk}{.71, .51, 0, 0}
+\definecolor{highlight}{cmyk}{.11, .65, 0, 0.01}
+\definecolor{lowlight}{cmyk}{.64, .5, 0, .09}
+\definecolor{sechighlight}{cmyk}{0, .31, 100, .10}
+
+% \setbeamercolor{alerted text}{fg=orange}
+\setbeamercolor{background canvas}{bg=white}
+% \setbeamercolor{block body alerted}{bg=normal text.bg!90!black}
+\setbeamercolor{block body}{bg=normal text.bg!90!black}
+% \setbeamercolor{block body example}{bg=normal text.bg!90!black}
+% \setbeamercolor{block title alerted}{use={normal text,alerted text},fg=alerted text.fg!75!normal text.fg,bg=normal text.bg!75!black}
+% \setbeamercolor{block title}{bg=blue}
+% \setbeamercolor{block title example}{use={normal text,example text},fg=example text.fg!75!normal text.fg,bg=normal text.bg!75!black}
+% \setbeamercolor{fine separation line}{}
+% \setbeamercolor{frametitle}{fg=brown}
+% \setbeamercolor{item projected}{fg=black}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{caption name}{fg=black}
+% \setbeamercolor{separation line}{}
+\setbeamercolor{structure}{fg=maintheme}
+\setbeamercolor{title}{fg=maintheme, bg=lowlight}
+% \setbeamercolor{titlelike}{fg=maintheme}
+
+\definecolor{name}{cmyk}{.81, 0, .61, .10} 
+\definecolor{NI}{cmyk}{.11, .65, 0, 0.01} 
+
+\definecolor{red}{cmyk}{0,1,.5,0}
+
+% boxes
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\newtcbox{\namehighlight}[1][name]{on line,
+arc=3pt,colback=#1!10!white,colframe=#1!50!black,
+before upper={\rule[-3pt]{0pt}{10pt}},boxrule=1pt,
+boxsep=0pt,left=2pt,right=2pt,top=1pt,bottom=.5pt}
+
+\newtcbox{\NIhighlight}[1][NI]{on line,
+arc=3pt,colback=#1!20,colframe=#1,
+before upper={\rule[-3pt]{0pt}{10pt}},boxrule=1pt,
+boxsep=0pt,left=2pt,right=2pt,top=1pt,bottom=.5pt}
+
+\newtcolorbox{normalbox}[1]{colback=white,colframe=maintheme,fonttitle=\bfseries\Raleway\large,
+title={#1}}
+
+\newtcolorbox{logobox}[1]{colback=white,colframe=white,fonttitle=\bfseries\Raleway\large,
+title={#1}}
+
+\newtcolorbox{upshotbox}[1]{
+colframe=highlight,
+colback=highlight!5!white,
+% colframe=maintheme,
+% colback=white,
+% coltitle=maintheme,
+adjusted title=center,halign title=center,
+title={#1},
+% frame style={left color=highlight, right color=lowlight!75!black},
+leftrule=3mm,
+fonttitle=\bfseries\Raleway\large,
+%
+% detach title, before upper={\centering\tcbtitle\par}
+}
+
+\newtcolorbox{predictionbox}[1]{
+colback=white,
+colframe=maintheme,
+coltitle=maintheme,
+text width=.95\linewidth,
+title={#1},
+fonttitle=\bfseries\small,
+fontupper=\small,
+fontlower=\small,
+detach title, before upper={\tcbtitle\ },
+}
+
+\newtcolorbox{theorybox}[1]{
+% colback=lowlight!5!white,
+% coltitle=lowlight,
+% colframe=lowlight,
+colback=white,
+colframe=maintheme,
+coltitle=maintheme,
+% text width=.85\linewidth,
+title={#1},
+fonttitle=\bfseries\small,
+detach title, before upper={\tcbtitle\par},
+}
+
+\newtcolorbox{namebox}[1]{
+colback=name!5!white,
+colframe=name,
+coltitle=name,
+% text width=.78\linewidth,
+title={#1},
+fonttitle=\bfseries,
+detach title, before upper={\tcbtitle},
+}
+
+\newtcolorbox{NIbox}[1]{
+colback=NI!5!white,
+colframe=NI,
+coltitle=NI,
+% text width=.78\linewidth,
+title={#1},
+fonttitle=\bfseries,
+detach title, before upper={\tcbtitle},
+}
+
+\newtcolorbox{pronounbox}[1]{
+colback=white,
+colframe=maintheme,
+coltitle=maintheme,
+% text width=.78\linewidth,
+title={#1},
+fonttitle=\bfseries,
+detach title, before upper={\tcbtitle},
+}
+
+\newtcbox{\phl}[1][lowlight]{on line,
+arc=3pt,colback=maintheme!5!white,colframe=maintheme,
+coltitle=maintheme,fontupper=\bfseries,
+before upper={\rule[-3pt]{0pt}{10pt}},boxrule=1pt,
+boxsep=0pt,left=2pt,right=2pt,top=1pt,bottom=.5pt}
+
+
+% beamer elements
+% \useinnertheme{rounded}
+\setbeamertemplate{item}{\scriptsize$\blacktriangleright$}
+
+% misc formatting
+\usepackage{linguex}
+\renewcommand{\firstrefdash}{}%
+\newcommand{\glossfont}{\normalfont\small}
+\newcommand{\glosslineone}{\glossfont\itshape}
+\let\eachwordone=\glosslineone
+\let\eachwordtwo=\glossfont
+\let\eachwordthree=\glossfont
+\setlength{\Exlabelsep}{.1em}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{hyphenat}
+\usepackage{multicol}
+\usepackage{csquotes}
+\usepackage{drs}
+\usepackage{stmaryrd}
+\renewcommand\drsboxalignh{c}
+
+% drawing
+\usepackage{tikz}
+
+% symbols 
+\usepackage{pifont}% http://ctan.org/pkg/pifont
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+
+
+\newcommand{\citations}[1]{
+\vspace{-.7\baselineskip}\resizebox{\linewidth}{!}{
+\begin{minipage}{1.3\linewidth}
+	\hfill \textcolor{maintheme}{\citet{#1}}					
+\end{minipage}
+}%\vspace{-.5\baselineskip}
+}
+
+\newcommand{\PNcond}[1]{\textcolor{name}{\bf{#1}}}
+\newcommand{\NIcond}[1]{\textcolor{NI}{\bf{#1}}}

@@ -1,0 +1,725 @@
+
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+
+\documentclass[final, table, cmyk]{beamer}
+%% Possible paper sizes: a0, a0b, a1, a2, a3, a4.
+%% Possible orientations: portrait, landscape
+%% Font sizes can be changed using the scale option.
+\usepackage[size=a0,orientation=portrait]{beamerposter}
+
+\usepackage{euler}
+% \usepackage[table]{xcolor}
+\usetheme{gemini}
+% \usecolortheme{seagull}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+
+% ====================
+% Lengths
+% ====================
+
+% If you have N columns, choose \sepwidth and \colwidth such that
+% (N+1)*\sepwidth + N*\colwidth = \paperwidth
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.005\paperwidth}
+\setlength{\colwidth}{0.48\paperwidth}
+
+\newlength{\vboxsep}
+\setlength{\vboxsep}{-.6\baselineskip}
+\newlength{\mboxpreadjust}
+\setlength{\mboxpreadjust}{-.4\baselineskip}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+\newcommand{\caps}[1]{{\footnotesize  \MakeUppercase{#1}}}
+
+
+\input{format-options.tex}
+
+%% Reference Sources
+% \addbibresource{refs.bib}
+
+\title{Processing anaphora in counterfactual discourse}
+\subtitle{Reaccessing inaccessible antecedents}
+
+\author{Morwenna Hoeks \normalsize{University of Osnabr\"uck}\Large{} \and Lisa Hofmann \normalsize{University of Stuttgart}}
+
+%\institute[shortinst]{\inst{1} University of Osnabrück \samelineand \inst{2} University of Stuttgart}
+
+\date{\today}
+
+\begin{document}\setlength{\Exlabelsep}{.3em}
+
+\begin{frame}[t]
+	\vspace{-2cm}
+	\begin{columns}[t]
+		\separatorcolumn
+		\begin{column}{.7\colwidth}
+			\begin{normalbox}{Ruling out negated antecedents}
+				Negated antecedents are not accessible for anaphora in veridical contexts:
+				\ex. \emph{Nora hasn't chosen \textbf{a winner} yet}. \#\emph{\textbf{He} posted about the contest on twitter.}\z. 
+				
+				\citations{karttunen_discourse_1976,kamp_theory_1981,heim_semantics_1982}
+				
+				\begin{theorybox}{}
+					$\rightarrow$ In processing, negated antecedents must somehow be ruled out. 
+				\end{theorybox}
+				
+				\cite{schmitz_semantic_2024}: less interference from partially matching negated distractors than non-negated ones, suggesting these are ruled out early on.
+				
+				\ex.  
+				\a. \emph{Nora does\textbf{n't} have \underline{a sister/brother}}. \emph{\underline{He/she} plays the violin.}
+				\b. \emph{Nora \textbf{has}  \underline{a sister/brother}}. \emph{\underline{He/she} plays the violin.}\bigskip
+				\z. 
+				
+				
+			\end{normalbox}\vspace{\vboxsep}
+			
+			\begin{normalbox}{Accessing negated antecedents: modal subordination}
+				
+				\noindent But negated antecedents \textit{can} support anaphoric pronouns in non-veridical contexts (modal subordination), so they cannot be excluded from the search space categorically.\par
+				\citations{karttunen_discourse_1976,roberts_modal_1987,frank_context_1997}
+				
+				\vspace{-.5\baselineskip}
+				\ex. \emph{Nora has\textbf{n't} chosen \underline{a winner} yet}.\\
+				\emph{\underline{He} \textbf{would have} posted about the contest on twitter.}\z. 
+				
+				\begin{theorybox}{}
+					$\rightarrow$ In processing, negated antecedents must somehow be accessible \emph{under certain conditions}.				
+				\end{theorybox}
+			\end{normalbox}\vspace{\vboxsep}
+			
+			\begin{upshotbox}{\normalsize What is the mechanism by which \emph{semantic accessibility} of antecedents is determined in the processing of anaphora?}
+				\begin{enumerate}
+					\item \textbf{How/why are negated DPs ruled out as potential antecedents?}
+					% \begin{itemize}
+					% 	\item No evidence for lower activation of \textbf{proper names} under negation, suggesting a structural suppression account in which activation of material in the scope of negation is always reduced cannot be on the right track. \hfill  (NI HYP > PN HYP)\smallskip
+					% \end{itemize}
+					\item \textbf{How/why are they nonetheless accessed by pronouns in non-veridical contexts?}
+					% \begin{itemize}
+					% 	\item Evidence for a distinct processing profile of pronouns with negated indefinite antecedents in hypothetical compared to veridical contexts, suggesting these otherwise inaccessible antecedents can be accessed at a cost, only in \textbf{modal subordination contexts}. \hfill NI HYP > PN HYP)
+					% \end{itemize}
+				\end{enumerate}
+				
+				% \begin{itemize}
+				% 	\item[\color{highlight}{$\blacktriangleright$}] \textbf{No evidence for general suppression} of proper names under negation 
+				
+				% 	\item[\color{highlight}{$\blacktriangleright$}] Evidence that \textbf{negated indefinite antecedents can be accessed at a cost} in modal subordination contexts (NI HYP > PN HYP)
+				% \end{itemize}
+				
+			\end{upshotbox}
+			\vspace{\vboxsep}
+			
+			\begin{normalbox}{Negated content: Stored with reduced activation?}\medskip
+				Literature on negation processing offers different perspectives on how negated antecedents may be ruled out:
+				\begin{multicols}{2}
+					\begin{theorybox}
+						{\centering \textbf{Structural suppression} \smallskip\\} \noindent\small
+						Activation of negated antecedents is reduced because they appear within the scope of negation (within a propositional linguistic representation).\\
+						\citations{macdonald_changes_1989}\\ 
+						
+					\end{theorybox}
+					
+					\begin{theorybox}
+						{\centering \textbf{Semantic suppression} \smallskip\\} \noindent\small
+						Activation of some negated referents is reduced, because their referent does not exist (within a mental model of the veridical situation).\\
+						\citations{kaup_negation_2001,kaup_effects_2003}\\
+					\end{theorybox}
+				\end{multicols}
+				
+				\noindent There are also various (more or less explicit) positions about how negated content is represented and stored:\par 
+				\begin{theorybox}{}
+					\begin{multicols}{2}\small
+						\begin{itemize}
+							\item \enquote{Elementary propositions} + negation tag  \\ \vspace{-0.3cm}
+							\citations{clark_process_1972}
+							\item No suppression, only modifying of negated concepts\\ \vspace{-0.3cm}
+							\citations{giora_explicit_2004} 
+							\item Two stage: Simulation + suppression\\[.5\baselineskip] \citations{kaup_processing_2006,kaup_experiential_2007}
+							\item Distortion\\ \vspace{-0.3cm} \citations{budiu_negation_2008}
+							\item \dots
+						\end{itemize}
+					\end{multicols}
+				\end{theorybox}
+				
+			\end{normalbox}
+			
+			\begin{normalbox}{Names vs. indefinites in the scope of negation}
+				
+				\ex. Antecedent type
+				\a. \namehighlight{\PNcond{Proper name}: \hspace{3.2em} 
+				\emph{Nora has\textbf{n't} chosen \underline{\PNcond{David} as the winner} yet}.}
+				\b. \NIhighlight{\NIcond{Negative indefinite}:\hspace{5.35em}  
+				\emph{Nora has\textbf{n't} chosen \underline{\NIcond{a winner}} yet}.}
+				\z. \z.
+				
+				\ex. Pronoun context
+				\a. Veridical:\hfill 
+				\emph{\underline{He} \textbf{posted} about the contest on twitter.}
+				\b. Hypothetical:\hfill
+				\emph{\underline{He} \textbf{would have} posted about the contest on twitter.} 
+				\z.\z.
+				
+				
+				
+				\scalebox{.78}{
+				\begin{minipage}{19em}
+					\begin{center}
+						\begin{tabular}{@{\hspace{1em}} p{7em} @{\hspace{2.5em}} p{8em} @{\hspace{.5em}}} \toprule
+							{\centering Antecedent type} &
+							{\centering Pronoun context} \\\midrule
+						\end{tabular}\vspace{-.5\baselineskip}
+						\begin{namebox}{}
+							\begin{tabular}{@{\hspace{0em}} p{1.2em} p{5em} @{\hspace{2.9em}} p{1.7em} p{5em} @{\hspace{0.1em}}}
+								\multirow{6}*{\PNcond{PN}} & 
+								\multirow{6}*{
+								\scalebox{.7}{$\drs{\Large x, \textcolor{name}{\textbf{y}}}
+								{\;\large$\neg\; \drs{\phantom.}{\large\dots\\ \phantom.\hspace{6em}}\;$\smallskip}$
+								}\smallskip
+								}
+								&
+								%
+								VER & 
+								\scalebox{.7}{
+								$\drs{\Large x, \textcolor{name}{\textbf{y}}}
+								{\parbox{7.5em}{\centering \phantom.\\ \Large\; $\textsf{posted}(\textcolor{name}{\textbf{y}})$}\\
+								\phantom.\hspace{7.5em}\bigskip}$
+								}\medskip
+								\\
+								&&
+								%
+								HYP & 
+								\scalebox{.7}{
+								$\drs{\Large x, \textcolor{name}{\textbf{y}}}{
+								\parbox{7.75em}{\centering\;\drs{\phantom.}{
+								\parbox{6em}{\centering \Large\; $\textsf{posted}(\textcolor{name}{\textbf{y}})$}\\
+								\phantom.\hspace{6em}
+								}\smallskip
+								}}$
+								}
+							\end{tabular}
+						\end{namebox}					
+					\end{center}
+				\end{minipage}
+				}
+				\hspace{.02\linewidth}
+				\scalebox{.78}{
+				\begin{minipage}{19em}
+					\begin{center}
+						\begin{tabular}{@{\hspace{1em}} p{7em} @{\hspace{2.5em}} p{8em} @{\hspace{.5em}}} \toprule
+							{\centering Antecedent type} &
+							{\centering Pronoun context} \\\midrule
+						\end{tabular}\vspace{-.5\baselineskip}
+						\begin{NIbox}{}
+							\begin{tabular}{@{\hspace{0em}} p{1.2em} p{5em} @{\hspace{2.9em}} p{1.7em} p{5em} @{\hspace{0.1em}}}								
+								\multirow{6}*{\NIcond{NI}} &
+								\multirow{6}*{
+								\scalebox{.7}{$\drs{\Large x}
+								{\;\large$\neg\; \drs{\Large\textcolor{NI}{\textbf{y}}}{\large\dots\\ \phantom.\hspace{6em}}\;$\smallskip}$
+								}\smallskip
+								} 
+								&
+								%
+								VER & 
+								\scalebox{.7}{
+								$\drs{\Large x}
+								{\parbox{7.5em}{\centering \phantom.\\ \Large\; $\textsf{posted}(?)$}\\
+								\phantom.\hspace{7.5em}\bigskip}$
+								}\smallskip
+								\\
+								&&
+								%
+								HYP & 
+								\scalebox{.7}{
+								$\drs{\Large x}{
+								\parbox{7.75em}{\centering\;\drs{\Large\textcolor{NI}{\textbf{y}}}{
+								\parbox{6em}{\centering \Large\; $\textsf{posted}(\textcolor{NI}{\textbf{y}})$}\\
+								\phantom.\hspace{6em}
+								}\smallskip
+								}}$
+								}
+								\\
+							\end{tabular}
+						\end{NIbox}
+					\end{center}							
+				\end{minipage}
+				}
+				\\
+				\begin{multicols}{2}
+					\namehighlight{\PNcond{Proper names} (\PNcond{\caps{PN}})} provide \textbf{globally accessible antecedents}, even under negation, because their referents are always entailed to exist.
+					
+					\NIhighlight{\NIcond{Negative indefinites} (\NIcond{\caps{NI}})} provide antecedents only accessible for pronouns in non-veridical \Last[b], but not veridical \Last[a] contexts.
+				\end{multicols}
+				
+				The views above thus make distinct predictions:
+				\begin{multicols}{2}
+					\begin{theorybox}{\textbf{Structural suppression}} 
+						predicts that \textit{all} negated content receives lower activation, making any negated DP a less likely pronominal antecedent.
+					\end{theorybox}
+					
+					
+					
+					\begin{theorybox}{\textbf{Semantic suppression}} 
+						predicts that activation of referents varies based on whether their referents are entailed to exist.
+						% their existence in a mental model, allowing negated DPs to still be accessed in cases where 
+					\end{theorybox}
+				\end{multicols}
+				
+				
+				
+				
+				
+				
+				
+			\end{normalbox}
+			
+			\begin{normalbox}{Existing work on processing modal subordination}
+				
+				Work on hypothetical discourse has found general slowdowns for hypothetical contexts with \emph{would} compared to veridical ones with \emph{will}. \citations{dwivedi_modality_1996}\\ 
+				
+				\noindent \textbf{Veridicality effects on pronoun resolution have not been tested directly.}
+				
+				\begin{itemize}
+					\item Only full-sentence reading times %tested , which does not allow us to relate the observed processing difficulties to the resolution of the anaphoric expression directly.
+					\item Focus on anaphoric definites instead of pronominal anaphora %, which may involve a distinct processing profile due to definites involving repetition of linguistic material. 
+					\item Findings are moreover mixed and/or inconclusive: \citet{haviland_whats_1974} reporting slowdowns for hypothetical antecedents, but \citet{delogu_reference_2009,delogu_effects_2010} reporting null effects.
+					%\item Methodological issues: e.g., lower power, between-items manipulations \citep{delogu_reference_2009,delogu_effects_2010}, no control for accommodation.
+				\end{itemize}   
+				
+				%\begin{predictionbox}{Veridicality effects:} If counterfactual antecedents are not accessible in processing, how and why do they become under modal subordination?
+				%\end{predictionbox}
+				
+				
+				
+			\end{normalbox}
+			
+			\vspace{\vboxsep}
+			\begin{normalbox}{References}
+				\tiny
+				
+				\textbf{R. Budiu and J.R. Anderson.} Negation in nonliteral sentences. 2008.\quad\textbullet\quad
+				%
+				\textbf{H.H. Clark and W.G. Chase.} On the process of comparing sentences against pictures. \textit{Cogn. Psychol.}, 1972.\quad\textbullet\quad
+				%
+				\textbf{F. Delogu.} Reference processes in intensional contexts. In \textit{SuB}, 2009.\quad\textbullet\quad
+				%
+				\textbf{F. Delogu, F. Vespignani, and A.J. Sanford.} Effects of intensionality on sentence and discourse processing: Evidence from eye-movements. \textit{J. Mem. Lang.}, 2010.\quad\textbullet\quad
+				%
+				\textbf{V.D. Dwivedi.} Modality and discourse processing. \textit{McGill Work. Pap. Linguist.}, 1996.\quad\textbullet\quad
+				%
+				\textbf{A. Frank and H. Kamp.} On context dependence in modal constructions. In \textit{SALT}, 1997.\quad\textbullet\quad
+				%
+				\textbf{M. A. Gernsbacher.} Surface information loss in comprehension. \textit{Cognitive Psychology}, 1985. \quad\textbullet\quad
+				%
+				\textbf{R. Giora, N. Balaban, O. Fein, and I. Alkabets.} Explicit negation as positivity in disguise. In \textit{Figurative Language Comprehension}, 2004.\quad\textbullet\quad
+				%
+				\textbf{J. B. Grosz and C. L. Sidner.} Attention, intentions, and the structure of discourse. \textit{Comp. Ling.},1986. 
+				%
+				\textbf{S.E. Haviland and H.H. Clark.} What’s new? Acquiring new information as a process in comprehension. \textit{J. Verbal Learn. Verbal Behav.}, 1974.\quad\textbullet\quad
+				%
+				\textbf{I. Heim.} \textit{The semantics of definite and indefinite noun phrases}. PhD thesis, UMass Amherst, 1982.\quad\textbullet\quad
+				%
+				\textbf{M. W. Howard, and M. J. Kahana.} A distributed representation of temporal context. \textit{J. of Math. Psych.}, 2002. \quad\textbullet\quad
+				%
+				\textbf{H. Kamp.} A theory of truth and semantic representation. In \textit{Formal Meth. in the Study of Lang.}, 1981.\quad\textbullet\quad
+				%
+				\textbf{L. Karttunen.} Discourse referents. In \textit{Syn. and Sem.}, 1976.\quad\textbullet\quad
+				%
+				\textbf{B. Kaup.} Negation and its impact on the accessibility of text information. \textit{Mem. Cognit.}, 2001.\quad\textbullet\quad
+				%
+				\textbf{B. Kaup and R.A. Zwaan.} Effects of negation and situational presence on the accessibility of text information. \textit{J. Exp. Psychol. Learn. Mem. Cogn.}, 2003.\quad\textbullet\quad
+				%
+				\textbf{B. Kaup, J. Lüdtke, and R.A. Zwaan.} Processing negated sentences with contradictory predicates: Is a door that is not open mentally closed? \textit{J. Pragmat.}, 2006.\quad\textbullet\quad
+				%
+				\textbf{B. Kaup, R.H. Yaxley, C.J. Madden, R.A. Zwaan, and J. Lüdtke.} Experiential simulations of negated text information. \textit{Q. J. Exp. Psychol.}, 2007.\quad\textbullet\quad
+				%
+				\textbf{M.C. MacDonald and M.A. Just.} Changes in activation levels with negation. \textit{J. Exp. Psychol. Learn. Mem. Cogn.}, 1989.\quad\textbullet\quad
+				%
+				\textbf{C. Roberts.} \textit{Modal subordination, anaphora and distributivity}. PhD thesis, UMass Amherst, 1987.\quad\textbullet\quad
+				%
+				\textbf{T. Schmitz, J. Winkowski, M. Hoeks, R. Nouwen, and J. Dotlačil.} Semantic accessibility and interference in pronoun resolution. \textit{Glossa Psycholing.}, 2024. \quad\textbullet\quad
+				%
+				\textbf{ R. A. Zwaan and G. A. Radvansky.} Situation models in language comprehension and memory. \textit{Psych. Bulletin}, 1998. 
+			\end{normalbox}
+			\begin{logobox}{}
+				~~~~\includegraphics[width=0.45\textwidth]{logo-combined.png} ~~~~~ \includegraphics[width=0.4\textwidth]{avh.pdf}
+			\end{logobox}
+		\end{column}
+		
+		% 		\separatorcolumn
+		
+		\begin{column}{1.29\colwidth}
+			
+			\begin{normalbox}{\phantom{.}\hfill Design and method}\medskip
+				The experiment (N=60) tested 32 two-sentence narratives in German, as in \ref{ex:exp1-ant}--\ref{ex:exp1-pron}, in a self-paced reading paradigm. 
+				\begin{itemize}
+					\item First sentence manipulated \textbf{Antecedent type}: \namehighlight{\PNcond{\caps{PROPER NAME}}} under negation \Next[a], or 
+					\NIhighlight{\NIcond{\caps{NEGATIVE INDEFINITE}}} \Next[b].
+					\item Second sentence (target) manipulated \textbf{Pronoun context}: an auxiliary created either a \phl{\textcolor{maintheme}{\bf\caps{veridical}}} \NNext[a] or \phl{\textcolor{maintheme}{\bf\caps{hypothetical}}}  \NNext[b] context. \medskip
+				\end{itemize}
+				\resizebox{\linewidth}{!}{\small
+				\begin{minipage}{.34\linewidth}
+					\ex. \textbf{Antecedent type}  \label{ex:exp1-ant}
+					\phantom.\vspace{-1.5\baselineskip}\newline
+					\begin{namebox}{a.\; PROPER NAME (\caps{PN}):}\newline
+						\begin{minipage}{\linewidth}\vspace{-.2\baselineskip}
+							\gll Nora hat \emph{\underline{David}} \textbf{nicht} zum Gewinner gekürt.\\
+							Nora has David not as-the winner chosen\\\vspace{-.6\baselineskip}
+							\glt \lq Nora has\textbf{n't} chosen \underline{David as the winner} yet.\rq
+						\end{minipage}
+					\end{namebox}
+					\vspace{-.9\baselineskip}
+					\begin{NIbox}{b.\; NEGATIVE INDEFINITE (\caps{NI}):}\newline
+						\begin{minipage}{\linewidth}\vspace{-.2\baselineskip}
+							\gll Nora hat noch {\textbf{\underline{keinen Gewinner}}} gekürt.\\
+							Nora has still {no winner.\caps{masc}} chosen\\\vspace{-.6\baselineskip}
+							\glt \lq Nora has\textbf{n't} chosen \underline{a winner} yet.\rq
+						\end{minipage}
+					\end{NIbox}
+					\z. 
+					
+				\end{minipage}
+				\hspace{.01\linewidth}
+				\begin{minipage}{.605\linewidth}
+					\ex. \textbf{Pronoun context} \label{ex:exp1-pron}
+					\phantom.\vspace{-1.5\baselineskip}\newline
+					\begin{pronounbox}{a.\; VERIDICAL (\caps{VER}):}\newline
+						\begin{minipage}{\linewidth}\vspace{-.2\baselineskip}
+							\gll {Heute Morgen} \textbf{hat} \underline{er} einen langen Post über den Wettbewerb auf Twitter gepostet.\\
+							{This morning} {has} he a  long post about the competition on twitter posted.\\
+							\vspace{-.6\baselineskip}
+							\glt \lq \underline{He} \textbf{posted} a long post about the contest on twitter this morning.\rq
+						\end{minipage}
+					\end{pronounbox}
+					\vspace{-.9\baselineskip}
+					\begin{pronounbox}{b.\; HYPOTHETICAL (\caps{HYP}):}\newline
+						\begin{minipage}{\linewidth}\vspace{-.2\baselineskip}
+							\gll {Heute Morgen} \textbf{hätte} \underline{er} einen langen Post über den Wettbewerb auf Twitter gepostet.\\
+							{This morning} {would have} he a  long post about the competition on twitter posted.\\\vspace{-.6\baselineskip}
+							\glt \lq \underline{He} \textbf{would have} posted about the contest on twitter this morning.\rq
+						\end{minipage}
+					\end{pronounbox}
+					\z. 
+					
+				\end{minipage}
+				}
+			\end{normalbox}\vspace{\vboxsep}
+			
+			\begin{normalbox}{\phantom{.}\hfill Predictions}\medskip
+				\small
+				\begin{enumerate}
+					\item \phl{Semantic suppression:} predicts effects of Antecedent type, as referents are entailed to exist only with \namehighlight{\PNcond{\caps{pn}}}, though both  \namehighlight{\PNcond{\caps{pn}}} and \NIhighlight{\NIcond{\caps{ni}}} DPs appear under negation.
+					\item \phl{Modal subordination cost:} Interaction \NIhighlight{\NIcond{\caps{ni hyp}}} > \NIhighlight{\NIcond{\caps{ni ver}}}, \namehighlight{\PNcond{\caps{pn ver}}}, \namehighlight{\PNcond{\caps{pn hyp}}}, since \NIhighlight{\NIcond{\caps{ni}}} antecedents only conditionally 
+					available for pronouns in hypothetical contexts.
+					\item \phl{Semantic inaccessibility cost:} Interaction \NIhighlight{\NIcond{\caps{ni ver}}} > \NIhighlight{\NIcond{\caps{ni hyp}}}, \namehighlight{\PNcond{\caps{pn ver}}}, \namehighlight{\PNcond{\caps{pn hyp}}}, since dependency cannot be resolved in unacceptable \NIhighlight{\NIcond{\caps{ni ver}}} condition.
+				\end{enumerate}
+				
+				%\begin{itemize}
+				%	\item \phl{Structural vs. semantic suppression:} Antecedent type effects are only expected if the reduced activation of negated antecedents is based on \textbf{semantic interpretation}, because \textbf{structurally}, both \NIcond{\caps{ni}} and \PNcond{\caps{pn}} antecedents are in the scope of negation.
+				%	\item \phl{Effect of semantic inaccessibility:} would occur in the unacceptable \NIcond{\caps{ni ver}} condition, where anaphoric dependency cannot be resolved.
+				%	\item \phl{Effect of modal subordination:} would occur in the \NIcond{\caps{ni hyp}} condition, where a pronoun in a hypothetical context can access the negated indefinite antecedent.
+				%\end{itemize}
+				
+				% \begin{minipage}{.69\linewidth}
+				% \begin{itemize}
+				% 	\item \namehighlight{Proper names} provide antecedents that are globally accessible, even when they appear under negation.
+				% 	\item \NIhighlight{Negative antecedents} provide antecedents that can be accessible antecedents for pronouns in non-veridical environments, as in \NNext[b], where the modal introduces a hypothetical scenario.
+				% \end{itemize}
+				
+				% 	\begin{enumerate}
+				% 		\item \textbf{How/why are negated antecedents ruled out as potential antecedents?}\smallskip\\
+				% 		Names in the scope of negation are still semantically associated with an existing referent.
+				
+				% 		Therefore: If lower activation is based on a structure with DPs being in the scope of negation, names should be as inaccessible as indefinites
+				
+				% 		\item \textbf{How/why are they nonetheless accessed by pronouns in non-veridical contexts?}\smallskip\\
+				% 		It remains unclear how the distinction between referents introduced in veridical vs. counterfactual/hypothetical scenarios affects processing. 
+				
+				% 		\noindent Specifically: If counterfactual antecedents are not accessible in processing, how and why do they become under modal subordination?
+				% 	\end{enumerate}
+				% \end{minipage}
+				%
+				% \hspace{.01\linewidth}
+				% \scalebox{.85}{
+				% \begin{minipage}{19em}
+				% 	\begin{center}
+				% 		\begin{tabular}{@{\hspace{1em}} p{7em} @{\hspace{2.5em}} p{8em} @{\hspace{.5em}}} \toprule
+				% 			{\centering Antecedent type} &
+				% 			{\centering Pronoun context} \\\midrule
+				% 		\end{tabular}\vspace{-.5\baselineskip}
+				% 		\begin{namebox}{}
+				% 			\begin{tabular}{@{\hspace{0em}} p{1.2em} p{5em} @{\hspace{2.9em}} p{1.7em} p{5em} @{\hspace{0.1em}}}
+				% 				\multirow{6}*{PN}
+				% 				& \multirow{6}*{
+				% 				\scalebox{.7}{$\drs{\Large x, \textcolor{name}{\textbf{y}}}
+				% 				{\;\large$\neg\; \drs{\phantom.}{\large\dots\\ \phantom.\hspace{6em}}\;$\smallskip}$
+				% 				}\smallskip
+				% 				}
+				% 				&
+				% 				%
+				% 				VER & 
+				% 				\scalebox{.7}{
+				% 				$\drs{\Large x, \textcolor{name}{\textbf{y}}}
+				% 				{\parbox{7.5em}{\centering \phantom.\\ \Large\; $\textsf{posted}(\textcolor{name}{\textbf{y}})$}\\
+				% 				\phantom.\hspace{7.5em}\bigskip}$
+				% 				}\medskip
+				% 				\\
+				% 				&&
+				% 				%
+				% 				HYP & 
+				% 				\scalebox{.7}{
+				% 				$\drs{\Large x, \textcolor{name}{\textbf{y}}}{
+				% 				\parbox{7.75em}{\centering\;\drs{\phantom.}{
+				% 				\parbox{6em}{\centering \Large\; $\textsf{posted}(\textcolor{name}{\textbf{y}})$}\\
+				% 				\phantom.\hspace{6em}
+				% 				}\smallskip
+				% 				}}$
+				% 				}
+				% 			\end{tabular}
+				% 		\end{namebox}
+				% 		\begin{NIbox}{}
+				% 			\begin{tabular}{@{\hspace{0em}} p{1.2em} p{5em} @{\hspace{2.9em}} p{1.7em} p{5em} @{\hspace{0.1em}}}
+				% 				\multirow{6}*{NI} &
+				% 				\multirow{6}*{
+				% 				\scalebox{.7}{$\drs{\Large x}
+				% 				{\;\large$\neg\; \drs{\Large\textcolor{NI}{\textbf{y}}}{\large\dots\\ \phantom.\hspace{6em}}\;$\smallskip}$
+				% 				}\smallskip
+				% 				} 
+				% 				&
+				% 				%
+				% 				VER & 
+				% 				\scalebox{.7}{
+				% 				$\drs{\Large x}
+				% 				{\parbox{7.5em}{\centering \phantom.\\ \Large\; $\textsf{posted}(?)$}\\
+				% 				\phantom.\hspace{7.5em}\bigskip}$
+				% 				}\smallskip
+				% 				\\
+				% 				&&
+				% 				%
+				% 				HYP & 
+				% 				\scalebox{.7}{
+				% 				$\drs{\Large x}{
+				% 				\parbox{7.75em}{\centering\;\drs{\Large\textcolor{NI}{\textbf{y}}}{
+				% 				\parbox{6em}{\centering \Large\; $\textsf{posted}(\textcolor{NI}{\textbf{y}})$}\\
+				% 				\phantom.\hspace{6em}
+				% 				}\smallskip
+				% 				}}$
+				% 				}
+				% 				\\
+				% 			\end{tabular}
+				% 		\end{NIbox}
+				% 	\end{center}
+				% \end{minipage}
+				% }
+				
+				% Further methodological considerations:
+				% \begin{itemize}
+				% 	\item The first sentence involved negation in all conditions, allowing us to test whether Antecedent type has an effect above and beyond the presence of negation.
+				% 	\item We only use relational nouns and verbs of creation to block accommodation of the existence of negated indefinite referents.
+				% 	\item We utilize German v2 word order to signal veridicality of Pronoun context before the pronoun itself is encountered.
+				% 	\item German moreover allows us to only involve one auxiliary in both Pronoun context conditions.  
+				% 	\item 32 fillers were included, and comprehension questions ensured attention to either the context and target sentence. 
+				% \end{itemize}
+				
+				
+			\end{normalbox}\vspace{\vboxsep}
+			
+			\begin{normalbox}{\phantom{.}\hfill Results}
+				
+				\begin{figure}[h!]
+					\centering
+					\includegraphics[width=0.85\linewidth]{plot_elm_main.pdf} 
+					\caption{\small RTs Exp1 across regions (errors bars represent SEs)}
+				\end{figure}
+				
+				\textbf{Early cost for modal subordination (\NIhighlight{\NIcond{\caps{ni hyp}}} condition):} %\caps{hyp}othetical auxiliaries were read more slowly with \caps{ni} (modal subordination condition) than with \caps{pn} antecedents.
+				\begin{itemize}
+					\item Auxiliary: Significant interaction (t=2.25), with pairwise comparisons showing significantly longer RTs in  \NIhighlight{\NIcond{\caps{ni hyp}}} vs  \NIhighlight{\NIcond{\caps{ni ver}}} (p=0.006) but no difference between \namehighlight{\PNcond{\caps{pn hyp}}} and \namehighlight{\PNcond{\caps{pn ver}}} (p=0.845). 
+					\item Pronoun: Only main effect of \textbf{Pronoun context} (t=2.86), but driven by \NIhighlight{\NIcond{\caps{ni}}} conditions as again only \NIhighlight{\NIcond{\caps{ni hyp}}} vs \NIhighlight{\NIcond{\caps{ni ver}}} showed a pairwise difference (p=0.0043).
+				\end{itemize}
+				
+				\textbf{Later cost for \phl{\textcolor{maintheme}{\bf\caps{ver}}} at the spillover regions:} Slower RTs in \phl{\textcolor{maintheme}{\bf\caps{ver}idical}} contexts than in \phl{\textcolor{maintheme}{\bf\caps{hyp}othetical}} contexts (t=-2.05).
+				% \begin{itemize}
+				% 	\item Main effect of 
+				% \end{itemize}
+				\bigskip
+				
+				\textbf{No cost for \NIhighlight{\NIcond{\caps{ni ver}}} at the pronoun or spillover:} We found no slowdown in the unacceptable condition compared to acceptable conditions.\smallskip
+				
+				%  \begin{table}[h]
+				%    \resizebox{\textwidth}{!}{
+				%    \centering
+				%    \begin{tabular}{|c|ccc|ccc|ccc|}
+				%       \hline
+				%        & \multicolumn{3}{c}{\small \emph{aux}} & \multicolumn{3}{c}{\small \emph{pro}} & \multicolumn{3}{c|}{\small \emph{spill 1}} \\
+				%       & \scriptsize Est. & \scriptsize (SE) & \scriptsize t-value & \scriptsize Est. & \scriptsize (SE) & \scriptsize t-value  & \scriptsize Est. & \scriptsize (SE) & \scriptsize t-value \\
+				%       \hline
+				%       \textbf{Intcpt}    &  2.49 &  .014 & 172 & 2.47 &  .012&  198 &  2.47&  .014 & 175 \\  
+				%       \textbf{Ant Type}&  .010 &  .006 &   1.63 & 0.01 &  .004 &    1.36 &  0.01 &  .004 &   1.44  \\ 
+				%       \textbf{Pro Type}& -.003 &  .005 &  -0.59 & \textbf{0.01} &  \textbf{.005}&    \textbf{2.89} & \textbf{-0.01}&  \textbf{.004} &  \textbf{-2.05} \\ 
+				%        \textbf{AT x PT} &  \textbf{.021} &  \textbf{.01} &  \textbf{ 2.25} & 0.01 &  .008 &    0.94 &  0.01 &  .009 &   0.56  \\
+				%        \hline
+				% \caption{Model outputs for Exp1}
+				%   \end{tabular}
+				%   }
+				%\end{table}
+				
+				
+				
+			\end{normalbox}\vspace{\vboxsep}
+			
+			\begin{normalbox}{\phantom{.}\hfill Discussion}
+				
+				\begin{enumerate}
+					\item \phl{Evidence for semantic suppression:} Negated antecedents ruled out as potential antecedents based on interpretation, not structure 
+					\begin{itemize}
+						\item Presence of any Antecedent type effects support this conclusion, including the reported interactions.
+						\item No difference among \namehighlight{\PNcond{\caps{pn}}} conditions, in line with prediction that name antecedents are accessible for pronouns in hypothetical and veridical contexts.
+					\end{itemize}
+					\bigskip	
+					\item \phl{Evidence for modal subordination cost:} Accessing negated indefinites in hypothetical context (\NIhighlight{\NIcond{\caps{ni hyp}}}) comes at a cost\smallskip
+					\begin{itemize}
+						\item We replicate the established cost for hypothetical contexts \citep{dwivedi_modality_1996}, but only in \textbf{modal subordination} contexts where otherwise inaccessible antecedents are (re-)accessed.	
+						\item Given that this cost already arose at the auxiliary, it seems that participants \textbf{anticipated the upcoming pronoun}.
+					\end{itemize}	
+					\bigskip
+					\item \phl{No evidence for a semantic inaccessibility cost:} The absence of a slowdown for the unacceptable \NIhighlight{\NIcond{\caps{ni ver}}} conditions is surprising. \\
+					\bigskip
+					
+					Instead, we only find a general cost for reading pronouns in veridical contexts at the spillover regions.\smallskip
+					\begin{itemize}
+						\item This may be due to more restricted search for \caps{ver}, guided by both phi-features (e.g., +\caps{fem/masc}) and veridicality (+\caps{ver}). 
+						\item Additional globally accessible but gender-mismatching referent, introduced by a proper name, was always present in the context sentence.
+						\item If \caps{ver} pronouns (but not \caps{hyp} pronouns) involve a +\caps{ver} search, these gender-mismatching antecedents perhaps interfere more in \caps{ver} conditions. \smallskip
+					\end{itemize}
+				\end{enumerate}
+				% \vspace{-1\baselineskip}
+				
+				%\textbf{Early modal subordination cost for \NIcond{\caps{ni hyp}} at the hypothetical auxiliary}
+				
+				
+				%\begin{enumerate}
+				%\item \textbf{Negated antecedents ruled out as potential antecedents based on interpretation, not structure} %Because the slowdown for hypothetical auxiliary arises with \caps{ni} antecedents but not with names, the reduction of activation for negated antecedents should be sensitive to a level of representation where \caps{ni} and \caps{pn} are different, e.g., situation models rather than linguistic structure. In other words: it's about whether the referent exists in the veridical scenario or not, and not whether it appears in the scope of negation
+				
+				
+				
+				%\item \textbf{Negated antecedents are nonetheless accessed by pronouns in non-veridical contexts, at a cost} %Because the slowdown with \caps{ni} antecedents arises with hypothetical, not veridical auxiliaries, this suggests that there is a representation in which the counterfactual referent is stored, which can be accessed at a cost. This cost may reflect the processing effort of creating or re-accessing a hypothetical discourse representation where the antecedent is available at the hypothetical auxiliary.
+				
+				%\end{enumerate} 
+				%\bigskip
+				
+				%\textbf{No cost for \caps{ni $\times$ ver} at the pronoun or spillover:}  The absence of a general slowdown for the unacceptable \NIcond{\caps{ni ver}}  conditions is surprising%, where no anaphoric dependency can be established
+				
+				
+				%\bigskip
+				
+				%\textbf{Later cost (at the spillover regions) for reading pronouns in veridical contexts (\caps{ver})}
+				
+			\end{normalbox}\vspace{\vboxsep}
+			
+			\begin{normalbox}{\phantom{.}\hfill Trial order analysis: separating first and second half}
+				
+				\begin{figure}[h!]
+					\centering
+					\includegraphics[width=0.9\linewidth]{plot_elm_block.pdf} \vspace{-1\baselineskip}
+					\caption{ \small RTs Exp1 across regions in first and second half of the trials (errors bars represent SEs)}
+				\end{figure}
+				% \vspace{-0.5\baselineskip}
+				
+				Expected \phl{semantic inaccessibility cost} (slowdown in the infelicitous \NIhighlight{\NIcond{\caps{ni ver}}}  condition) is present after all, but only in first half of the trials.\bigskip
+				
+				The \phl{modal subordination slowdown} in the \NIhighlight{\NIcond{\caps{ni hyp}}} condition appears only in the second half of the experiment.
+				\begin{itemize}
+					\item Participants start anticipating the pronoun following the auxiliary in V2 position
+					\item In the \NIhighlight{\NIcond{\caps{ni hyp}}}  condition, the antecedent of this pronoun \textit{can} be resolved, but only if the otherwise inaccessible discourse referent is somehow made accessible (modal subordination). 
+				\end{itemize}
+				
+				
+				
+			\end{normalbox}\vspace{\vboxsep}
+			
+			\begin{upshotbox}{\phantom{.}\hfill Takeaways and outlook}
+				
+				Exp1 showed a \phl{modal subordination cost} for accessing NI referents, whose availability is restricted to pronouns in hypothetical contexts.
+				\begin{theorybox}{}
+					$\rightarrow$ Globally accessible referents and those introduced by NIs are distinguished in comprehenders' mental representations of discourse.
+				\end{theorybox}
+				
+				\begin{center}\noindent \textbf{Several possible ways to implement this:}\end{center}
+				
+				\begin{tabular}{p{.24\linewidth} @{\hspace{.015\linewidth}} p{.24\linewidth}p{.24\linewidth}p{.24\linewidth}}
+					Cue-based retrieval:\medskip &
+					\multicolumn{3}{l}{Storing veridical and non-veridical referents in separate memory stores, e.g.: }
+					\\
+					\begin{theorybox}{\centering \textbf{Veridicality as a cue} \smallskip\\} \noindent\small
+						Referents are encoded with veridicality features that are matched against those of the pronoun, e.g., pronouns in veridical contexts trigger a +\caps{ver} search.\\
+						\citations{}\\
+					\end{theorybox}
+					&
+					\begin{theorybox}{\centering \textbf{Processing domains for memory} \smallskip\\} \noindent\small
+						Memory consisting of distinct substructures, or attentional structure of focus spaces.\\ \newline\newline
+						\citations{gernsbacher_1985, grosz_sidner_1986}\\
+					\end{theorybox}
+					&
+					\begin{theorybox}{\centering \textbf{Situation models} \smallskip\\} \noindent\small
+						Memory involving distinct veridical and non-veridical situation models, with referents stored in a non-veridical one receiving less activation.\\
+						\citations{zwaan_radvansky_1998,kaup_negation_2001}\\
+					\end{theorybox}
+					&
+					\begin{theorybox}{\centering \textbf{Temporal context vectors} \smallskip\\} \noindent\small
+						Non-veridical operators like negation shift the temporal context vector, creating a partition between veridical and non-veridical content based on encoding context.\\
+						\citations{howard_kahana_2002}\\
+					\end{theorybox}
+				\end{tabular}	 
+				
+				\textbf{Question for future research:} How to distinguish between these possibilities?
+				
+			\end{upshotbox}%\vspace{\vboxsep}
+			
+			
+			
+			
+			\begin{minipage}{0.81\textwidth}
+				\begin{normalbox}{Hypothetical antecedents: extension to other non-veridical scenarios}
+					If the semantic suppression account is on the right track, the pattern in Exp1 should apply to non-veridical antecedents \textit{more generally}, not just negated ones.\bigskip
+					
+					In Exp2, we thus investigate hypothetical anaphora, as in \Next, where referents only exist in a hypothetical scenario. 
+					
+					\ex. \emph{Maybe Benedikt has a sister. ??She plays the violin.}\bigskip
+					
+				\end{normalbox}%\vspace{\vboxsep}
+			\end{minipage}
+			\hfill
+			\begin{minipage}{0.1683\textwidth}
+				\begin{normalbox}{\footnotesize Details + prelim. Exp2 results}
+					\begin{center}
+						\includegraphics[width=.8\textwidth]{qr-anaphora.png}
+					\end{center}
+				\end{normalbox}%\vspace{\vboxsep}
+			\end{minipage}
+			
+			
+			
+			
+			
+			\vspace{100\baselineskip}
+			\begin{normalbox}{References (not visible later)}\tiny
+				\bibliographystyle{plainnat}
+				\bibliography{anaphora-processing}
+			\end{normalbox}
+			
+		\end{column}
+		\separatorcolumn
+	\end{columns}
+	
+\end{frame}
+\end{document}

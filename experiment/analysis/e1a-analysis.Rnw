@@ -1,0 +1,1404 @@
+% Compile with XeLaTeX (fontspec), e.g. knit, then: latexmk -xelatex e1a-analysis.tex
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+	\setromanfont[Mapping=tex-text, Numbers={Proportional}]{Linux Biolinum}
+	\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Optima}
+	\setmonofont[Scale=MatchLowercase]{Andale Mono}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{needspace} % keeps figure descriptions on the same page as the figure
+% longtables: centered, and allowed to break across pages
+\setlength{\LTleft}{\fill}
+\setlength{\LTright}{\fill}
+\setlength{\emergencystretch}{2em} % fewer overfull lines
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,citecolor=MidnightBlue,urlcolor=MidnightBlue,linkcolor=MidnightBlue]{hyperref}
+
+\title{Experiment 1a: self-paced reading analysis}
+\author{Hoeks \& Hofmann}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+<<setup, include=FALSE>>=
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.path = "figures/e1a-", fig.align = "center")
+# Rscript may start in the C locale, which garbles umlauts in the word column
+invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))
+library(tidyverse)
+library(lme4)
+library(emmeans)
+theme_set(theme_bw())
+# exclusion criteria (Section 1.2)
+cutoff_low <- 150     # reading times below this are removed (ms)
+# no upper cutoff and no participant exclusion
+shallow_z <- -2       # shallow-reader check (reported, not applied)
+fmt_ms <- function(x) format(x, big.mark = ",")
+options(width = 66)   # R output fits the code box (with "## ")
+# all tables: booktabs longtable (centered, can break across pages)
+tab <- function(x, ...) {
+  knitr::kable(x, format = "latex", booktabs = TRUE, longtable = TRUE,
+               linesep = "", ...)
+}
+# Color blind friendly palette (http://www.cookbook-r.com/Graphs/Colors_(ggplot2)):
+cBlue <- "#0072B2"
+cOrange <- "#E69F00"
+cGreen <- "#009E73"
+cPink <- "#CC79A7"
+cbbPalette <- c("black", cGreen, cOrange, cBlue, cPink, "#56B4E9", "#F0E442", "#D55E00")
+# pronoun context: the same colors in every plot
+pronColors <- c(VER = cBlue, NVER = cPink)
+# RT histograms: one style for all (figure chunks: echo=FALSE, 7 x 3)
+rt_hist <- function(d, title) {
+  ggplot(d, aes(ReadTimes)) +
+    geom_histogram(binwidth = 10, fill = "lightblue") +
+    labs(title = title, x = "Reading Time (ms)", y = "Count")
+}
+@
+
+\section{Data preparation}
+
+\subsection{Loading the data}
+
+The reading time file contains all word-by-word reading times for the target
+sentence (the second sentence of each item), one row per word, before any
+exclusion. Conditions: antecedent type (\textsc{ni} = negated indefinite,
+\textsc{pn} = negated proper name) $\times$ pronoun context (\textsc{ver} =
+veridical, \textsc{nver} = non-veridical). The second file contains the
+answers to the 16 comprehension questions after Exp.~1a items.
+
+<<load, echo=FALSE>>=
+# this.dir <- dirname(rstudioapi::getSourceEditorContext()$path)
+# setwd(this.dir)
+rt <- read.csv("../data/processed/e1a_reading.csv", encoding = "UTF-8")
+compq <- read.csv("../data/processed/e1a_compQ.csv", encoding = "UTF-8")
+@
+
+% Behind the scenes: flags in the PDF if the reading time file is not
+% complete, i.e. if words were already removed before export.
+<<completeness-check, echo=FALSE, results="asis">>=
+sentence_length <- rt %>% group_by(ItemNo) %>% summarise(length = max(RegionNo))
+words_expected <- rt %>% distinct(Subj, ItemNo) %>%
+  left_join(sentence_length, by = "ItemNo") %>% pull(length) %>% sum()
+if (nrow(rt) < words_expected)
+  cat("\\noindent\\textbf{[Note: the reading time file is not complete:",
+      words_expected - nrow(rt), "words are missing (range",
+      min(rt$ReadTimes), "--", max(rt$ReadTimes),
+      "ms). It looks like an export after exclusion; re-export pending.]}\n")
+@
+
+% Housekeeping, not shown in the PDF: decode an URL-encoded comma (item 6) and
+% relabel the conditions as in the paper (data file: name, factual, hypothetical).
+<<factors, include=FALSE>>=
+rt$Word <- gsub("%2C", ",", rt$Word, fixed = TRUE)
+rt <- rt %>%
+  mutate(
+    Subj     = factor(Subj),
+    ItemNo   = factor(ItemNo),
+    antType  = factor(antType, levels = c("NI", "name"), labels = c("NI", "PN")),
+    pronCont = factor(pronCont, levels = c("factual", "hypothetical"),
+                      labels = c("VER", "NVER")),
+    cond     = interaction(antType, pronCont, sep = "-")
+  )
+@
+
+\noindent Structure of the reading time data after loading:
+
+<<str>>=
+str(rt, strict.width = "cut")
+@
+
+\subsection{Data exclusion}
+
+% Behind the scenes: count words and trials before any exclusion.
+<<exclusion-start, include=FALSE>>=
+n_words_all <- nrow(rt)
+n_subj_all <- nlevels(rt$Subj)
+steps <- data.frame()
+log_step <- function(step, before, after) {
+  steps <<- rbind(steps, data.frame(
+    Step = step, `Words removed` = before - after,
+    `% of all words` = sprintf("%.2f", 100 * (before - after) / n_words_all),
+    `Words remaining` = after, check.names = FALSE))
+}
+@
+
+% Behind the scenes: the counts for the overview, computed up front so that
+% the takeaway comes first; the steps below do the same in detail, and the
+% end of this section checks that both agree.
+<<exclusion-overview, include=FALSE>>=
+spd <- rt %>% group_by(Subj) %>% summarise(m = mean(log(ReadTimes)))
+ov_shallow <- as.character(spd$Subj[(spd$m - mean(spd$m)) / sd(spd$m) < shallow_z])
+ov3 <- filter(rt, ReadTimes >= cutoff_low)
+ov_n <- n_words_all - nrow(ov3)
+ov_pct <- sprintf("%.2f", 100 * ov_n / n_words_all)
+overview_steps <- data.frame(
+  Step = paste("Reading times below", fmt_ms(cutoff_low), "ms"),
+  `Words removed` = ov_n, `% of all words` = ov_pct,
+  `Words remaining` = nrow(ov3), check.names = FALSE)
+@
+
+\noindent Of the \Sexpr{fmt_ms(n_words_all)} words from \Sexpr{n_subj_all}
+participants, the lower cutoff removes \Sexpr{fmt_ms(ov_n)} reading times
+below \Sexpr{fmt_ms(cutoff_low)}\,ms (\Sexpr{ov_pct}\,\%), and
+\Sexpr{fmt_ms(nrow(ov3))} words from all \Sexpr{n_subj_all} participants
+remain. No participant is excluded, either for comprehension accuracy or as a
+shallow reader, and there is no upper cutoff:
+
+<<exclusion-table, echo=FALSE, results="asis">>=
+tab(overview_steps, align = "lrrr")
+@
+
+\noindent The details follow. Comprehension accuracy and reading speed are
+checked for each participant, but nobody is excluded on either.
+
+\subsubsection{Comprehension question accuracy}
+
+\noindent Accuracy per participant, as the percentage of correctly answered
+questions (unanswered questions left out):
+
+<<accuracy>>=
+accuracy <- compq %>%
+  group_by(Subj) %>%
+  summarise(answered = sum(!is.na(Correct)),
+            accuracy = 100 * mean(Correct, na.rm = TRUE))
+summary(accuracy$accuracy)
+@
+
+\noindent Mean accuracy is \Sexpr{sprintf("%.1f", mean(accuracy$accuracy))}\,\%;
+the lowest is \Sexpr{sprintf("%.0f", min(accuracy$accuracy))}\,\% (participant
+\Sexpr{paste(accuracy$Subj[accuracy$accuracy == min(accuracy$accuracy)], collapse = ", ")}).
+\Sexpr{sum(accuracy$answered < 16)} participants left one question
+unanswered. No participant is excluded for accuracy.
+
+\subsubsection{Shallow readers}
+
+\noindent Participants who read very fast throughout may not have processed
+the sentences. We compute each participant's mean log reading time over all
+words (before the cutoff) and check for participants whose mean is more than
+\Sexpr{abs(shallow_z)} standard deviations \emph{below} the group mean. No
+participant is excluded on this check: a fixed criterion was not decided in
+advance, and the only participant below it is just past the line.
+
+<<shallow>>=
+subj_speed <- rt %>%
+  group_by(Subj) %>%
+  summarise(mean_log = mean(log(ReadTimes)),
+            sd_log = sd(log(ReadTimes))) %>%
+  mutate(z = (mean_log - mean(mean_log)) / sd(mean_log))
+shallow <- as.character(subj_speed$Subj[subj_speed$z < shallow_z])
+shallow
+@
+
+\needspace{9cm}\noindent The plot shows each participant's mean log reading
+time ($\pm$1 SD), ordered by speed; the dashed line marks the exclusion
+threshold of the check (group mean $-$ \Sexpr{abs(shallow_z)} SD), and
+participants below it are shown in pink (they are \emph{not} excluded here):
+
+<<shallow-plot, echo=FALSE, fig.width=7, fig.height=3>>=
+threshold <- mean(subj_speed$mean_log) + shallow_z * sd(subj_speed$mean_log)
+subj_speed %>%
+  mutate(Subj = reorder(Subj, mean_log),
+         excluded = Subj %in% shallow) %>%
+  ggplot(aes(x = Subj, y = mean_log, color = excluded)) +
+  geom_point(size = 2) +
+  geom_errorbar(aes(ymin = mean_log - sd_log, ymax = mean_log + sd_log),
+                width = 0.3) +
+  geom_hline(yintercept = threshold, linetype = 2) +
+  scale_color_manual(values = c(`FALSE` = "black", `TRUE` = cPink),
+                     guide = "none") +
+  labs(x = "Participant (ordered by mean log RT)", y = "Mean log RT (SD)") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, size = 6),
+        panel.grid.major.x = element_blank())
+@
+
+
+\noindent \Sexpr{if (length(shallow) == 0) "No participant is below the threshold." else paste0("Below the threshold: participant ", paste(shallow, collapse = ", "), " (z = ", paste(sprintf("%.2f", subj_speed$z[subj_speed$Subj %in% shallow]), collapse = ", "), "). They are kept; all ", nlevels(rt$Subj), " participants remain.")}
+
+\subsubsection{Reading time cutoff}
+
+\noindent Single reading times below \Sexpr{fmt_ms(cutoff_low)}\,ms are too
+fast to reflect any processing of the word and are removed. There is no
+upper cutoff; the longest reading time is
+\Sexpr{fmt_ms(max(rt$ReadTimes))}\,ms.
+
+<<cutoffs>>=
+before <- nrow(rt)
+rt <- filter(rt, ReadTimes >= cutoff_low)
+@
+
+<<cutoffs-log, include=FALSE>>=
+log_step(paste("Reading times below", fmt_ms(cutoff_low), "ms"), before, nrow(rt))
+@
+
+\subsubsection{Remaining data}
+
+% Behind the scenes: the detailed steps agree with the overview at the top.
+<<exclusion-agree, include=FALSE>>=
+stopifnot(identical(steps$`Words removed`, overview_steps$`Words removed`),
+          identical(steps$Step, overview_steps$Step))
+@
+
+% Behind the scenes: trials affected by the word-level cutoff.
+<<trials-check, include=FALSE>>=
+per_trial <- rt %>% count(Subj, ItemNo) %>%
+  mutate(ItemNo = as.integer(as.character(ItemNo))) %>%
+  left_join(sentence_length, by = "ItemNo")
+@
+
+\noindent After exclusion, \Sexpr{nlevels(rt$Subj)} participants remain with
+\Sexpr{nrow(per_trial)} trials. The cutoff removed single words from
+\Sexpr{sum(per_trial$n < per_trial$length)} trials;
+\Sexpr{32 * nlevels(rt$Subj) - nrow(per_trial)} trials were removed entirely.
+
+\noindent Distribution of the remaining reading times (ms):
+
+<<rt-summary>>=
+summary(rt$ReadTimes)
+@
+
+\needspace{9cm}\noindent The histogram shows the distribution of all remaining reading times
+(bins of 10\,ms):
+
+<<rt-hist, echo=FALSE, fig.width=7, fig.height=2.5>>=
+rt_hist(rt, "Histogram of Reading Times in Exp 1A")
+@
+
+\noindent The data after exclusion are saved for the other analyses (e.g.\ the
+trial-order analysis), so that the exclusion is done only once, here:
+
+<<save-excluded>>=
+write.csv(rt, "../data/processed/e1a_reading_after-exclusion.csv",
+          row.names = FALSE, fileEncoding = "UTF-8")
+@
+
+\subsection{Regions of interest}
+
+The regions are defined relative to the auxiliary (\emph{hat/h\"atte};
+\emph{ist/w\"are} in item 12): the two words before it, the auxiliary, the
+pronoun, and three spillover words. The auxiliary's position in the sentence
+is fixed per item and identical across conditions. In every item, the
+pronoun (\emph{er} or \emph{sie}) directly follows the auxiliary, and apart
+from the auxiliary the words in each region are identical across conditions.
+
+% Behind the scenes: regions are computed from RegionNo (not row order, since
+% some words were removed), and the claims above are checked with stopifnot.
+<<regions, include=FALSE>>=
+aux_words <- c("hat", "hätte", "ist", "wäre")
+aux_pos <- rt %>%
+  filter(tolower(Word) %in% aux_words) %>%
+  distinct(ItemNo, auxPos = RegionNo)
+# exactly one auxiliary position per item, across all conditions
+stopifnot(nrow(aux_pos) == nlevels(rt$ItemNo))
+region_labels <- c("pre-aux-2", "pre-aux-1", "aux", "pron",
+                   "spill-1", "spill-2", "spill-3")
+rt <- rt %>%
+  left_join(aux_pos, by = "ItemNo") %>%
+  mutate(relPos = RegionNo - auxPos,
+         region = factor(relPos, levels = -2:4, labels = region_labels))
+roi <- filter(rt, !is.na(region))
+stopifnot(all(roi$Word[roi$region == "pron"] %in% c("er", "sie")))
+stopifnot(roi %>% filter(region != "aux") %>%
+            group_by(ItemNo, region) %>%
+            summarise(k = n_distinct(Word), .groups = "drop") %>%
+            pull(k) == 1)
+@
+
+\medskip\noindent Words per region and item (auxiliary in the veridical condition):
+
+<<region-words, echo=FALSE, results="asis">>=
+roi %>%
+  filter(pronCont == "VER") %>%
+  distinct(ItemNo, region, Word) %>%
+  tidyr::pivot_wider(names_from = region, values_from = Word) %>%
+  arrange(ItemNo) %>%
+  rename(Item = ItemNo) %>%
+  tab() %>%
+  { cat("{\\footnotesize\n", ., "\n}\n") }
+@
+
+\noindent Observations per region and condition (of \Sexpr{8 * nlevels(rt$Subj)} trials each; the
+rest were removed in cleaning):
+
+<<region-counts, echo=FALSE, results="asis">>=
+as.data.frame.matrix(table(roi$region, roi$cond)) %>%
+  tab()
+@
+
+\section{Overview}
+
+The table shows mean reading times (ms) per region and condition, with
+within-participant standard errors in parentheses (Cousineau--Morey method,
+\texttt{Rmisc::summarySEwithin}), computed separately for each region from
+one mean per participant and condition. The
+same computation is shown in each region section below. Regions in the
+example item 13: \emph{Heute} (pre-aux-2) \emph{Morgen} (pre-aux-1)
+\emph{hat/h\"atte} (aux) \emph{er} (pron) \emph{einen} (spill-1)
+\emph{langen} (spill-2) \emph{Post} (spill-3).
+
+% Behind the scenes: the same summarySEwithin computation as shown in the
+% region sections, run for all regions for this table; plus helpers for word
+% lists, tables and plots.
+<<region-helpers, include=FALSE>>=
+se_within <- function(r) {
+  roi %>%
+    filter(region == r) %>%
+    group_by(Subj, antType, pronCont) %>%
+    summarise(ReadTimes = mean(ReadTimes), .groups = "drop") %>%
+    as.data.frame() %>%
+    Rmisc::summarySEwithin(measurevar = "ReadTimes",
+                           withinvars = c("antType", "pronCont"),
+                           idvar = "Subj", na.rm = TRUE) %>%
+    na.omit()
+}
+summary_row <- function(errorbars) {
+  errorbars %>%
+    mutate(cond = paste(antType, pronCont, sep = "-"),
+           cell = sprintf("%.0f (%.1f)", ReadTimes, se)) %>%
+    select(cond, cell) %>%
+    tidyr::pivot_wider(names_from = cond, values_from = cell) %>%
+    select(`NI-VER`, `PN-VER`, `NI-NVER`, `PN-NVER`)
+}
+region_words <- function(r) {
+  w <- roi %>% filter(region == r) %>%
+    arrange(as.integer(as.character(ItemNo))) %>%
+    pull(Word) %>% unique()
+  cat("\\noindent Words occurring in this region (", length(w),
+      " different, in item order): ",
+      paste0("\\emph{", w, "}", collapse = ", "), ".\n", sep = "")
+}
+region_plot <- function(errorbars) {
+  ggplot(errorbars, aes(x = antType, y = ReadTimes, color = pronCont)) +
+    geom_point(size = 3, position = position_dodge(0.2), alpha = 1) +
+    geom_errorbar(aes(ymin = ReadTimes - se, ymax = ReadTimes + se),
+                  linewidth = .5, width = 0.3, position = position_dodge(0.2)) +
+    geom_line(aes(group = pronCont), linewidth = .5,
+              position = position_dodge(0.2), alpha = 1) +
+    labs(x = "Antecedent type", y = "Reading times (SEs)") +
+    scale_color_manual(values = pronColors) +
+    labs(color = "Pronoun context", group = "Pronoun context") +
+    theme(legend.position = "bottom") +
+    guides(color = guide_legend(title.position = "top", title.hjust = 0.5))
+}
+errorbars <- list()   # filled region by region below
+@
+
+<<overview, echo=FALSE, results="asis">>=
+bind_rows(lapply(region_labels, function(r)
+  cbind(region = r, summary_row(se_within(r))))) %>%
+  tab(align = "lrrrr")
+@
+
+\subsection{Combined plots}
+
+\noindent The same summaries for all regions at once (one mean per
+participant and condition, then within-participant standard errors per
+region), as data for the combined plots:
+
+<<combined-data>>=
+errorbars_all <- roi %>%
+  group_by(region, Subj, antType, pronCont) %>%
+  summarise(ReadTimes = mean(ReadTimes), .groups = "drop") %>%
+  group_by(region) %>%
+  group_modify(~ Rmisc::summarySEwithin(
+    as.data.frame(.x), measurevar = "ReadTimes",
+    withinvars = c("antType", "pronCont"),
+    idvar = "Subj", na.rm = TRUE)) %>%
+  ungroup() %>%
+  na.omit() %>%
+  mutate(Condition = factor(
+    paste(antType, pronCont),
+    levels = c("PN VER", "PN NVER", "NI VER", "NI NVER")))
+@
+
+\needspace{12cm}\noindent Means and error bars ($\pm$1 within-participant SE) for all four
+conditions across the regions; antecedent type is shown by color (\textsc{pn}
+blue, \textsc{ni} pink), pronoun context by line type and point shape
+(\textsc{ver} solid and circles, \textsc{nver} dashed and triangles):
+
+<<combined-style1, echo=FALSE, fig.height=3.7, fig.width=7>>=
+# example item 13 (English glosses); two lines only where one is too wide
+x_labels <- c("today\n(pre-aux-2)", "morning\n(pre-aux-1)",
+              "has (aux)", "he (pron)", "a (spill-1)",
+              "long (spill-2)", "post (spill-3)")
+ggplot(errorbars_all, aes(x = region, y = ReadTimes)) +
+  geom_point(aes(color = Condition, shape = pronCont), size = 3,
+             position = position_dodge(0.2), alpha = 1) +
+  geom_errorbar(aes(color = Condition, ymin = ReadTimes - se, ymax = ReadTimes + se),
+                linewidth = .5, width = 0.3, position = position_dodge(0.2)) +
+  geom_line(aes(color = Condition, group = Condition, linetype = pronCont),
+            linewidth = .5, position = position_dodge(0.2), alpha = 1) +
+  labs(x = "Region", y = "Reading times (SEs)") +
+  scale_x_discrete(labels = x_labels) +
+  theme_classic() +
+  scale_colour_manual(values = c(cBlue, cBlue, cPink, cPink)) +
+  scale_linetype_manual(values = c(1, 2)) +
+  # co-author's style; font settings left at the document default, legend below
+  theme(
+    panel.background = element_rect(fill = "transparent"),
+    plot.background = element_rect(fill = "transparent", color = "transparent"),
+    legend.background = element_rect(fill = "transparent"),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_line(linewidth = .1, color = "black"),
+    legend.key.size = unit(.7, "cm"),
+    legend.key.height = unit(.7, "cm"),
+    legend.key.width = unit(.7, "cm"),
+    legend.position = "bottom"
+  ) +
+  guides(colour = guide_legend(override.aes = list(
+           linetype = c(1, 3, 1, 3),  # dotted: a dash looks solid in a short key
+           color = c(cBlue, cBlue, cPink, cPink),
+           fill = c(cBlue, cBlue, cPink, cPink),
+           shape = c(21, 24, 21, 24))),
+         linetype = "none", shape = "none")
+@
+
+\noindent The same means and error bars as in the table, with one panel per region (labelled
+with the English glosses of the words of example item 13); within each panel, antecedent type is on
+the x-axis and pronoun context is shown by color:
+
+<<combined-style2, echo=FALSE, fig.height=3, fig.width=6>>=
+# example item 13 (English glosses)
+facet_labels <- c("pre-aux-2" = "today", "pre-aux-1" = "morning",
+                  "aux" = "has", "pron" = "he", "spill-1" = "a",
+                  "spill-2" = "long", "spill-3" = "post")
+errorbars_all %>%
+  ggplot(aes(x = antType, y = ReadTimes, color = pronCont, group = pronCont)) +
+  geom_point(size = 2, position = position_dodge(0.2), alpha = 1) +
+  geom_line(position = position_dodge(0.2)) +
+  facet_grid(. ~ region, labeller = labeller(region = facet_labels)) +
+  geom_errorbar(aes(ymin = ReadTimes - se, ymax = ReadTimes + se),
+                linewidth = .5, width = 0.5, position = position_dodge(0.2)) +
+  labs(x = "Antecedent type", y = "Reading times (SEs)") +
+  scale_color_manual(name = "Pronoun context", values = pronColors) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        text = element_text(size = 10),
+        panel.grid.major.x = element_blank(),
+        panel.grid.major.y = element_line(linewidth = .1, color = "black"))
+@
+
+\subsection{Model specification}\label{sec:model-spec}
+
+\noindent For each region, we fit a linear mixed-effects model (\texttt{lme4})
+to log reading times, with antecedent type and pronoun context and their
+interaction as fixed effects. Both predictors are deviation-coded ($-0.5$/$+0.5$),
+so each main effect is the average difference across the other factor:
+
+<<model-coding>>=
+roi <- roi %>%
+  mutate(logRT = log(ReadTimes),
+         ant   = ifelse(antType == "NI", 0.5, -0.5),     # NI - PN
+         pron  = ifelse(pronCont == "NVER", 0.5, -0.5),  # NVER - VER
+         Item  = ItemNo)
+@
+
+\noindent Random effects: we start with the maximal structure (by-participant
+and by-item intercepts and slopes for both predictors and their interaction).
+If that model is singular or does not converge, we remove random slopes one
+at a time until the model converges and is not singular: first the
+interaction slopes (the one with the smaller variance first), then the main
+slopes (again the smaller variance first). An interaction slope is thus never
+kept without both main slopes. For each grouping factor, the possible
+structures are \texttt{(1 + ant + pron + ant:pron | g)},
+\texttt{(1 + ant + pron | g)}, \texttt{(1 + ant | g)},
+\texttt{(1 + pron | g)} and \texttt{(1 | g)}:
+
+<<model-procedure>>=
+ctrl <- lmerControl(optimizer = "bobyqa",
+                    optCtrl = list(maxfun = 2e5))
+problem <- function(m) {
+  isSingular(m) || length(m@optinfo$conv$lme4$messages) > 0
+}
+sort_term <- function(x) {   # "pron:ant" -> "ant:pron"
+  sapply(strsplit(x, ":"), function(p) paste(sort(p), collapse = ":"))
+}
+# random effects for group g, e.g. (1 + ant + pron | Item)
+random <- function(slopes, g) {
+  paste0("(", paste(c("1", slopes), collapse = " + "), " | ", g, ")")
+}
+fit_region <- function(r) {
+  d <- filter(roi, region == r)
+  fit <- function(f) {
+    suppressMessages(suppressWarnings(
+      lmer(as.formula(f), d, control = ctrl)))
+  }
+  all_slopes <- c("ant", "pron", "ant:pron")
+  slopes <- list(Subj = all_slopes, Item = all_slopes)
+  log <- character(0)
+  repeat {
+    f <- paste("logRT ~ ant * pron", random(slopes$Subj, "Subj"),
+               random(slopes$Item, "Item"), sep = " +\n    ")
+    m <- fit(f)
+    if (!problem(m)) break
+    # variances of the slopes (not intercepts, not correlations)
+    vc <- as.data.frame(VarCorr(m))
+    vc <- vc[is.na(vc$var2) & !is.na(vc$var1) &
+               vc$var1 != "(Intercept)", ]
+    if (nrow(vc) == 0) {
+      log <- c(log, "Intercepts only, still singular.")
+      break
+    }
+    # interaction slopes first, so that an interaction slope is never
+    # kept without both main slopes; then the main slopes
+    if (any(grepl(":", vc$var1))) vc <- vc[grepl(":", vc$var1), ]
+    k <- which.min(vc$vcov)
+    g <- vc$grp[k]
+    # lme4 may name ant:pron as pron:ant, so compare sorted parts
+    same <- sort_term(slopes[[g]]) == sort_term(vc$var1[k])
+    stopifnot(sum(same) == 1)   # never refit the same model
+    msg <- paste("Singular or not converged: removed the %s slope",
+                 "for %s (variance %.2g).")
+    log <- c(log, sprintf(msg, slopes[[g]][same], g, vc$vcov[k]))
+    slopes[[g]] <- slopes[[g]][!same]
+  }
+  if (length(log) == 0) {
+    log <- "Maximal model: converged, not singular."
+  }
+  list(model = m, formula = f, log = log)
+}
+@
+
+\noindent Simple effects are computed from the same model with \texttt{emmeans}:
+antecedent type (\textsc{ni} $-$ \textsc{pn}) within each pronoun context.
+We report estimates, standard errors and $t$ values, and treat $|t| \geq 2$
+as significant:
+
+<<model-simple-effects>>=
+simple_effects <- function(m) {
+  emm <- function(spec) {
+    emmeans(m, spec,
+            at = list(ant = c(-0.5, 0.5), pron = c(-0.5, 0.5)),
+            lmer.df = "satterthwaite") %>%
+      contrast("revpairwise") %>%
+      as.data.frame()
+  }
+  emm(~ ant | pron) %>%
+    mutate(Comparison = paste("NI - PN within",
+                              ifelse(pron < 0, "VER", "NVER"))) %>%
+    select(Comparison, estimate, SE, df, t.ratio)
+}
+@
+
+\noindent All seven models are fit once, together with their simple effects,
+and saved in \texttt{experiment/analysis/outputs/}, one \texttt{.rds} file per region
+(e.g.\ \texttt{e1a-model-aux.rds}, with the fitted model, its formula, the
+steps of the random-effects selection and the simple effects). Later knits
+load them from there; to refit (e.g.\ after a change in the data), uncomment
+the fitting lines:
+
+<<model-fit-all>>=
+# Fit once and save (uncomment to refit):
+# dir.create("outputs", showWarnings = FALSE)
+# for (r in region_labels) {
+#   fit <- fit_region(r)
+#   fit$simple <- simple_effects(fit$model)
+#   saveRDS(fit, sprintf("outputs/e1a-model-%s.rds", r))
+# }
+models <- lapply(setNames(region_labels, region_labels), function(r) {
+  readRDS(sprintf("outputs/e1a-model-%s.rds", r))
+})
+@
+
+% Behind the scenes: flags in the PDF if a saved model was fit to other data
+% than the current data (then the models need to be refit).
+<<model-check, echo=FALSE, results="asis">>=
+stale <- region_labels[!sapply(region_labels, function(r) {
+  isTRUE(all.equal(sort(model.frame(models[[r]]$model)$logRT),
+                   sort(roi$logRT[roi$region == r])))
+})]
+if (length(stale) > 0)
+  cat("\\noindent\\textbf{[Note: the saved models for", paste(stale, collapse = ", "),
+      "were fit to different data; refit them.]}\n")
+@
+
+% Behind the scenes: tables for model output, and t values for the notes.
+<<model-helpers, include=FALSE>>=
+term_labels <- c("(Intercept)" = "Intercept",
+                 "ant" = "Antecedent type (NI - PN)",
+                 "pron" = "Pronoun context (NVER - VER)",
+                 "ant:pron" = "Interaction")
+fixef_table <- function(m) {
+  cf <- coef(summary(m))
+  data.frame(Term = term_labels[rownames(cf)],
+             Estimate = sprintf("%.4f", cf[, "Estimate"]),
+             SE = sprintf("%.4f", cf[, "Std. Error"]),
+             t = sprintf("%.2f", cf[, "t value"]),
+             Significant = ifelse(rownames(cf) == "(Intercept)", "",
+                                  ifelse(abs(cf[, "t value"]) >= 2, "yes", "no")))
+}
+simple_table <- function(r) {
+  se <- models[[r]]$simple
+  data.frame(Comparison = se$Comparison,
+             Estimate = sprintf("%.4f", se$estimate), SE = sprintf("%.4f", se$SE),
+             t = sprintf("%.2f", se$t.ratio),
+             Significant = ifelse(abs(se$t.ratio) >= 2, "yes", "no"))
+}
+re_log <- function(r) {
+  cat("\\begin{itemize}\n", paste0("  \\item ", models[[r]]$log, "\n"),
+      "\\end{itemize}\n", sep = "")
+}
+# differences in ms from the condition means (participant means, as in the
+# tables): one cell minus another, or a main effect averaged over the other factor
+cell_ms <- function(r, a, p) {
+  e <- errorbars[[r]]
+  e$ReadTimes[e$antType == a & e$pronCont == p]
+}
+dms <- function(r, a1, p1, a2, p2) {
+  sprintf("%.0f", cell_ms(r, a1, p1) - cell_ms(r, a2, p2))
+}
+main_ms <- function(r, factor) {
+  e <- errorbars[[r]]
+  d <- if (factor == "ant") {
+    mean(e$ReadTimes[e$antType == "NI"]) - mean(e$ReadTimes[e$antType == "PN"])
+  } else {
+    mean(e$ReadTimes[e$pronCont == "NVER"]) - mean(e$ReadTimes[e$pronCont == "VER"])
+  }
+  sprintf("%.0f", d)
+}
+fmt_t <- function(t) {   # 4 decimals when |t| would round up to 2.00
+  ifelse(abs(t) < 2 & round(abs(t), 2) >= 2, sprintf("%.4f", t),
+         sprintf("%.2f", t))
+}
+sig <- function(t) sprintf("$t = %s$, %s", fmt_t(t),
+                            ifelse(abs(t) >= 2, "significant", "not significant"))
+st <- function(r, term) sig(coef(summary(models[[r]]$model))[term, "t value"])
+ss <- function(r, ctx) {   # NI - PN within ctx (VER or NVER)
+  se <- models[[r]]$simple
+  sig(se$t.ratio[se$Comparison == paste("NI - PN within", ctx)])
+}
+@
+
+\subsection{Model results}\label{sec:model-results}
+
+% Behind the scenes: all model results in one long table (also saved as CSV
+% for the paper); regions with at least one significant effect.
+<<model-results-data, include=FALSE>>=
+results <- bind_rows(lapply(region_labels, function(r) {
+  cf <- coef(summary(models[[r]]$model))
+  se <- models[[r]]$simple
+  data.frame(region = r,
+             panel = c(rep("fixed", nrow(cf)), rep("simple", nrow(se))),
+             term = c(unname(term_labels[rownames(cf)]), se$Comparison),
+             estimate = c(cf[, "Estimate"], se$estimate),
+             SE = c(cf[, "Std. Error"], se$SE),
+             t = c(cf[, "t value"], se$t.ratio))
+})) %>%
+  mutate(significant = abs(t) >= 2 & term != "Intercept")
+write.csv(results, "outputs/e1a-model-results.csv", row.names = FALSE)
+effect_regions <- results %>% group_by(region) %>%
+  filter(any(significant)) %>% pull(region) %>% unique()
+@
+
+\noindent Results of the models for the \Sexpr{length(effect_regions)} regions
+with at least one significant effect (\Sexpr{paste(effect_regions, collapse = ", ")}).
+Estimates (SE) are on the log scale; fixed effects and simple effects come
+from the same model (simple effects via \texttt{emmeans}). \emph{Ant} =
+antecedent type (NI $-$ PN), \emph{Pron} = pronoun context (NVER $-$ VER);
+``NI$-$PN | VER'' = NI $-$ PN within VER, etc. Bold: $|t| \geq 2$. All
+regions, including the ones without effects, are in
+\texttt{experiment/analysis/outputs/e1a-model-results.csv}; the table itself is saved
+for the paper as \texttt{experiment/analysis/outputs/e1a-model-results-table.tex}.
+
+<<model-results-table, echo=FALSE, results="asis">>=
+bold <- function(x, sig) ifelse(sig, paste0("\\textbf{", x, "}"), x)
+no0 <- function(x) sub("^(-?)0\\.", "\\1.", x)   # .021 instead of 0.021
+cells <- function(r) {
+  d <- filter(results, region == r)
+  data.frame(bold(paste0(no0(sprintf("%.3f", d$estimate)), " (",
+                         no0(sprintf("%.3f", d$SE)), ")"), d$significant),
+             bold(sprintf("%.2f", d$t), d$significant))
+}
+short_terms <- c("Intercept" = "Intercept",
+                 "Antecedent type (NI - PN)" = "Ant",
+                 "Pronoun context (NVER - VER)" = "Pron",
+                 "Interaction" = "Ant $\\times$ Pron",
+                 "NI - PN within VER" = "NI$-$PN | VER",
+                 "NI - PN within NVER" = "NI$-$PN | NVER")
+first <- filter(results, region == effect_regions[1]) %>%
+  mutate(term = short_terms[term])
+overview <- cbind(first["term"], do.call(cbind, lapply(effect_regions, cells)))
+k <- length(effect_regions)
+results_table <- function(longtable) {
+  knitr::kable(overview, format = "latex", booktabs = TRUE,
+               longtable = longtable, linesep = "", escape = FALSE,
+               row.names = FALSE,
+               col.names = c("", rep(c("Est. (SE)", "$t$"), k)),
+               align = c("l", rep("r", 2 * k))) %>%
+    kableExtra::add_header_above(c(" " = 1, setNames(rep(2, k), effect_regions))) %>%
+    kableExtra::pack_rows("Fixed effects", 1, sum(first$panel == "fixed")) %>%
+    kableExtra::pack_rows("Simple effects", sum(first$panel == "fixed") + 1,
+                          nrow(first))
+}
+cat("{\\footnotesize\\setlength{\\tabcolsep}{3pt}\n", results_table(TRUE), "\n}\n")
+# the same table as a plain tabular for the paper (needs booktabs):
+# \input{../experiment/analysis/outputs/e1a-model-results-table.tex}
+writeLines(as.character(results_table(FALSE)),
+           "outputs/e1a-model-results-table.tex")
+@
+
+\section{Second word before the auxiliary (pre-aux-2)}
+
+\subsection{Overview}
+
+<<words-pre-aux-2, echo=FALSE, results="asis">>=
+region_words("pre-aux-2")
+@
+
+\medskip\needspace{9cm}\noindent Example item 13: \emph{Heute}. The histogram shows the
+distribution of reading times in this region (bins of 10\,ms):
+
+<<hist-pre-aux-2, echo=FALSE, fig.width=7, fig.height=2.5>>=
+rt_hist(filter(roi, region == "pre-aux-2"), "Reading times at pre-aux-2")
+@
+
+\subsection{Summary statistics and graphical summaries}
+
+\noindent Condition means and within-participant standard errors for this
+region, computed from one mean per participant and condition:
+
+<<summary-pre-aux-2>>=
+errorbars[["pre-aux-2"]] <- roi %>%
+  filter(region == "pre-aux-2") %>%
+  # one mean per participant and condition (participants are the unit)
+  group_by(Subj, antType, pronCont) %>%
+  summarise(ReadTimes = mean(ReadTimes), .groups = "drop") %>%
+  as.data.frame() %>%
+  Rmisc::summarySEwithin(measurevar = "ReadTimes",
+                         withinvars = c("antType", "pronCont"),
+                         idvar = "Subj", na.rm = TRUE) %>%
+  na.omit()
+@
+
+\noindent The table gives the means (ms) with standard errors in parentheses:
+
+<<means-pre-aux-2, echo=FALSE, results="asis">>=
+tab(summary_row(errorbars[["pre-aux-2"]]), align = "rrrr")
+@
+
+\needspace{9.5cm}\noindent The plot shows the same means, with error bars of $\pm$1 standard
+error, by antecedent type and pronoun context:
+
+<<plot-pre-aux-2, echo=FALSE, fig.width=2.5, fig.height=3>>=
+region_plot(errorbars[["pre-aux-2"]])
+@
+
+\subsection{Model}
+
+\noindent The model for this region, with the random-effects structure
+selected by the procedure in Section~\ref{sec:model-spec}:
+
+<<model-pre-aux-2>>=
+cat(models[["pre-aux-2"]]$formula)
+@
+
+\noindent Steps of the random-effects selection:
+
+<<model-log-pre-aux-2, echo=FALSE, results="asis">>=
+re_log("pre-aux-2")
+@
+
+\noindent Fixed effects (log reading times):
+
+<<model-fixef-pre-aux-2, echo=FALSE, results="asis">>=
+tab(fixef_table(models[["pre-aux-2"]]$model), align = "lrrrr", row.names = FALSE)
+@
+
+\noindent Simple effects (\texttt{emmeans}): antecedent type within each
+pronoun context:
+
+<<model-simple-pre-aux-2, echo=FALSE, results="asis">>=
+tab(simple_table("pre-aux-2"), align = "lrrrr", row.names = FALSE)
+@
+
+\section{Word before the auxiliary (pre-aux-1)}
+
+\subsection{Overview}
+
+<<words-pre-aux-1, echo=FALSE, results="asis">>=
+region_words("pre-aux-1")
+@
+
+\medskip\needspace{9cm}\noindent Example item 13: \emph{Morgen}. The histogram shows the
+distribution of reading times in this region (bins of 10\,ms):
+
+<<hist-pre-aux-1, echo=FALSE, fig.width=7, fig.height=2.5>>=
+rt_hist(filter(roi, region == "pre-aux-1"), "Reading times at pre-aux-1")
+@
+
+\subsection{Summary statistics and graphical summaries}
+
+\noindent Condition means and within-participant standard errors for this
+region, computed from one mean per participant and condition:
+
+<<summary-pre-aux-1>>=
+errorbars[["pre-aux-1"]] <- roi %>%
+  filter(region == "pre-aux-1") %>%
+  # one mean per participant and condition (participants are the unit)
+  group_by(Subj, antType, pronCont) %>%
+  summarise(ReadTimes = mean(ReadTimes), .groups = "drop") %>%
+  as.data.frame() %>%
+  Rmisc::summarySEwithin(measurevar = "ReadTimes",
+                         withinvars = c("antType", "pronCont"),
+                         idvar = "Subj", na.rm = TRUE) %>%
+  na.omit()
+@
+
+\noindent The table gives the means (ms) with standard errors in parentheses:
+
+<<means-pre-aux-1, echo=FALSE, results="asis">>=
+tab(summary_row(errorbars[["pre-aux-1"]]), align = "rrrr")
+@
+
+\needspace{9.5cm}\noindent The plot shows the same means, with error bars of $\pm$1 standard
+error, by antecedent type and pronoun context:
+
+<<plot-pre-aux-1, echo=FALSE, fig.width=2.5, fig.height=3>>=
+region_plot(errorbars[["pre-aux-1"]])
+@
+
+\subsection{Model}
+
+\noindent The model for this region, with the random-effects structure
+selected by the procedure in Section~\ref{sec:model-spec}:
+
+<<model-pre-aux-1>>=
+cat(models[["pre-aux-1"]]$formula)
+@
+
+\noindent Steps of the random-effects selection:
+
+<<model-log-pre-aux-1, echo=FALSE, results="asis">>=
+re_log("pre-aux-1")
+@
+
+\noindent Fixed effects (log reading times):
+
+<<model-fixef-pre-aux-1, echo=FALSE, results="asis">>=
+tab(fixef_table(models[["pre-aux-1"]]$model), align = "lrrrr", row.names = FALSE)
+@
+
+\noindent Simple effects (\texttt{emmeans}): antecedent type within each
+pronoun context:
+
+<<model-simple-pre-aux-1, echo=FALSE, results="asis">>=
+tab(simple_table("pre-aux-1"), align = "lrrrr", row.names = FALSE)
+@
+
+\section{Auxiliary (aux)}
+
+\subsection{Overview}
+
+<<words-aux, echo=FALSE, results="asis">>=
+region_words("aux")
+@
+
+\medskip\needspace{9cm}\noindent Example item 13: \emph{hat/h\"atte}. The histogram shows the
+distribution of reading times in this region (bins of 10\,ms):
+
+<<hist-aux, echo=FALSE, fig.width=7, fig.height=2.5>>=
+rt_hist(filter(roi, region == "aux"), "Reading times at aux")
+@
+
+\subsection{Summary statistics and graphical summaries}
+
+\noindent Condition means and within-participant standard errors for this
+region, computed from one mean per participant and condition:
+
+<<summary-aux>>=
+errorbars[["aux"]] <- roi %>%
+  filter(region == "aux") %>%
+  # one mean per participant and condition (participants are the unit)
+  group_by(Subj, antType, pronCont) %>%
+  summarise(ReadTimes = mean(ReadTimes), .groups = "drop") %>%
+  as.data.frame() %>%
+  Rmisc::summarySEwithin(measurevar = "ReadTimes",
+                         withinvars = c("antType", "pronCont"),
+                         idvar = "Subj", na.rm = TRUE) %>%
+  na.omit()
+@
+
+\noindent The table gives the means (ms) with standard errors in parentheses:
+
+<<means-aux, echo=FALSE, results="asis">>=
+tab(summary_row(errorbars[["aux"]]), align = "rrrr")
+@
+
+\needspace{9.5cm}\noindent The plot shows the same means, with error bars of $\pm$1 standard
+error, by antecedent type and pronoun context:
+
+<<plot-aux, echo=FALSE, fig.width=2.5, fig.height=3>>=
+region_plot(errorbars[["aux"]])
+@
+
+\paragraph{Things to note} (descriptive; in brackets: the corresponding model
+result, see the Model subsection)
+\begin{itemize}
+  \item Reading times at the auxiliary are slower after a negated indefinite (\textsc{ni}) than after a negated proper name (\textsc{pn}), but only in the non-veridical pronoun context (\textsc{nver}). [Model: interaction \Sexpr{st("aux", "ant:pron")}; \textsc{ni} $-$ \textsc{pn} within \textsc{nver} \Sexpr{ss("aux", "NVER")}; within \textsc{ver} \Sexpr{ss("aux", "VER")}.]
+\end{itemize}
+
+\subsection{Model}
+
+\noindent The model for this region, with the random-effects structure
+selected by the procedure in Section~\ref{sec:model-spec}:
+
+<<model-aux>>=
+cat(models[["aux"]]$formula)
+@
+
+\noindent Steps of the random-effects selection:
+
+<<model-log-aux, echo=FALSE, results="asis">>=
+re_log("aux")
+@
+
+\noindent Fixed effects (log reading times):
+
+<<model-fixef-aux, echo=FALSE, results="asis">>=
+tab(fixef_table(models[["aux"]]$model), align = "lrrrr", row.names = FALSE)
+@
+
+\noindent Simple effects (\texttt{emmeans}): antecedent type within each
+pronoun context:
+
+<<model-simple-aux, echo=FALSE, results="asis">>=
+tab(simple_table("aux"), align = "lrrrr", row.names = FALSE)
+@
+
+\subsection{Effect: slower auxiliary after negated indefinites in non-veridical contexts}
+
+\begin{itemize}
+  \item \emph{What:} In the non-veridical context, the auxiliary is read
+more slowly after a negated indefinite (\textsc{ni}) than after a negated
+proper name (\textsc{pn}). Averaged over both contexts, the difference is
+\Sexpr{main_ms("aux", "ant")}\,ms (main effect of antecedent type,
+\Sexpr{st("aux", "ant")}). It is reliable in the non-veridical
+context (\textsc{ni} $-$ \textsc{pn} within \textsc{nver}:
+\Sexpr{dms("aux", "NI", "NVER", "PN", "NVER")}\,ms, \Sexpr{ss("aux", "NVER")}),
+but not in the veridical context (\Sexpr{dms("aux", "NI", "VER", "PN", "VER")}\,ms,
+\Sexpr{ss("aux", "VER")}). The interaction is not significant
+(\Sexpr{st("aux", "ant:pron")}), so the data do not show that the effect is
+specific to \textsc{nver}.
+  \item \emph{Where:} at the auxiliary (\emph{h\"atte} in the \textsc{nver}
+conditions), one word before the pronoun.
+  \item \emph{Interpretation:} \textsc{ni} $-$ \textsc{pn} within
+\textsc{nver} is the planned test of the modal subordination cost (P1:
+\textsc{ni-nver} $>$ \textsc{pn-nver}), and it supports it. The effect appears
+one word earlier than predicted: at the auxiliary that signals the
+counterfactual scenario, before the pronoun has been read. This fits a cost
+that starts as soon as the counterfactual continuation is signalled. An
+anticipation of the pronoun that readers learn over the experiment is less
+likely: in the trial-order analysis, the effect has nearly the same estimate
+in both halves (\texttt{e1a-trial-order.pdf}, auxiliary).
+\end{itemize}
+
+\section{Pronoun (pron)}
+
+\subsection{Overview}
+
+<<words-pron, echo=FALSE, results="asis">>=
+region_words("pron")
+@
+
+\medskip\needspace{9cm}\noindent Example item 13: \emph{er}. The histogram shows the
+distribution of reading times in this region (bins of 10\,ms):
+
+<<hist-pron, echo=FALSE, fig.width=7, fig.height=2.5>>=
+rt_hist(filter(roi, region == "pron"), "Reading times at pron")
+@
+
+\subsection{Summary statistics and graphical summaries}
+
+\noindent Condition means and within-participant standard errors for this
+region, computed from one mean per participant and condition:
+
+<<summary-pron>>=
+errorbars[["pron"]] <- roi %>%
+  filter(region == "pron") %>%
+  # one mean per participant and condition (participants are the unit)
+  group_by(Subj, antType, pronCont) %>%
+  summarise(ReadTimes = mean(ReadTimes), .groups = "drop") %>%
+  as.data.frame() %>%
+  Rmisc::summarySEwithin(measurevar = "ReadTimes",
+                         withinvars = c("antType", "pronCont"),
+                         idvar = "Subj", na.rm = TRUE) %>%
+  na.omit()
+@
+
+\noindent The table gives the means (ms) with standard errors in parentheses:
+
+<<means-pron, echo=FALSE, results="asis">>=
+tab(summary_row(errorbars[["pron"]]), align = "rrrr")
+@
+
+\needspace{9.5cm}\noindent The plot shows the same means, with error bars of $\pm$1 standard
+error, by antecedent type and pronoun context:
+
+<<plot-pron, echo=FALSE, fig.width=2.5, fig.height=3>>=
+region_plot(errorbars[["pron"]])
+@
+
+\paragraph{Things to note} (descriptive; in brackets: the corresponding model
+result, see the Model subsection)
+\begin{itemize}
+  \item Negated indefinite antecedents lead to slower reading of the pronoun, especially in the non-veridical pronoun context. [Model: main effect of antecedent type \Sexpr{st("pron", "ant")}; \textsc{ni} $-$ \textsc{pn} within \textsc{nver} \Sexpr{ss("pron", "NVER")}; within \textsc{ver} \Sexpr{ss("pron", "VER")}.]
+\end{itemize}
+
+\subsection{Model}
+
+\noindent The model for this region, with the random-effects structure
+selected by the procedure in Section~\ref{sec:model-spec}:
+
+<<model-pron>>=
+cat(models[["pron"]]$formula)
+@
+
+\noindent Steps of the random-effects selection:
+
+<<model-log-pron, echo=FALSE, results="asis">>=
+re_log("pron")
+@
+
+\noindent Fixed effects (log reading times):
+
+<<model-fixef-pron, echo=FALSE, results="asis">>=
+tab(fixef_table(models[["pron"]]$model), align = "lrrrr", row.names = FALSE)
+@
+
+\noindent Simple effects (\texttt{emmeans}): antecedent type within each
+pronoun context:
+
+<<model-simple-pron, echo=FALSE, results="asis">>=
+tab(simple_table("pron"), align = "lrrrr", row.names = FALSE)
+@
+
+\subsection{Effect: slower pronouns in non-veridical contexts}
+
+\begin{itemize}
+  \item \emph{What:} The pronoun is read more slowly in non-veridical than
+in veridical contexts: main effect of pronoun context,
+\Sexpr{main_ms("pron", "pron")}\,ms on average (\Sexpr{st("pron", "pron")}).
+The slowdown is present after both antecedent types
+(\Sexpr{dms("pron", "PN", "NVER", "PN", "VER")}\,ms after \textsc{pn},
+\Sexpr{dms("pron", "NI", "NVER", "NI", "VER")}\,ms after \textsc{ni}).
+Antecedent type (\Sexpr{st("pron", "ant")}) and the interaction
+(\Sexpr{st("pron", "ant:pron")}) are not significant.
+  \item \emph{Where:} at the pronoun (\emph{er/sie}), the word after the
+auxiliary.
+  \item \emph{Interpretation:} Since the slowdown occurs with proper-name
+antecedents too, it is not specific to counterfactual antecedents (P1) but
+fits a general cost of non-veridical continuations (P3). Part of it may be
+spillover from the auxiliary itself: \emph{h\"atte} is longer and less
+frequent than \emph{hat}, and the two auxiliaries are not otherwise matched.
+\end{itemize}
+
+\section{Spillover 1 (spill-1)}
+
+\subsection{Overview}
+
+<<words-spill-1, echo=FALSE, results="asis">>=
+region_words("spill-1")
+@
+
+\medskip\needspace{9cm}\noindent Example item 13: \emph{einen}. The histogram shows the
+distribution of reading times in this region (bins of 10\,ms):
+
+<<hist-spill-1, echo=FALSE, fig.width=7, fig.height=2.5>>=
+rt_hist(filter(roi, region == "spill-1"), "Reading times at spill-1")
+@
+
+\subsection{Summary statistics and graphical summaries}
+
+\noindent Condition means and within-participant standard errors for this
+region, computed from one mean per participant and condition:
+
+<<summary-spill-1>>=
+errorbars[["spill-1"]] <- roi %>%
+  filter(region == "spill-1") %>%
+  # one mean per participant and condition (participants are the unit)
+  group_by(Subj, antType, pronCont) %>%
+  summarise(ReadTimes = mean(ReadTimes), .groups = "drop") %>%
+  as.data.frame() %>%
+  Rmisc::summarySEwithin(measurevar = "ReadTimes",
+                         withinvars = c("antType", "pronCont"),
+                         idvar = "Subj", na.rm = TRUE) %>%
+  na.omit()
+@
+
+\noindent The table gives the means (ms) with standard errors in parentheses:
+
+<<means-spill-1, echo=FALSE, results="asis">>=
+tab(summary_row(errorbars[["spill-1"]]), align = "rrrr")
+@
+
+\needspace{9.5cm}\noindent The plot shows the same means, with error bars of $\pm$1 standard
+error, by antecedent type and pronoun context:
+
+<<plot-spill-1, echo=FALSE, fig.width=2.5, fig.height=3>>=
+region_plot(errorbars[["spill-1"]])
+@
+
+\paragraph{Things to note} (descriptive; in brackets: the corresponding model
+result, see the Model subsection)
+\begin{itemize}
+  \item Main effect of pronoun context: \textsc{ver} contexts are read more slowly than \textsc{nver} contexts. This is unexpected, since we expected non-veridical contexts to be harder to process in general. [Model: main effect of pronoun context \Sexpr{st("spill-1", "pron")}.]
+\end{itemize}
+
+\subsection{Model}
+
+\noindent The model for this region, with the random-effects structure
+selected by the procedure in Section~\ref{sec:model-spec}:
+
+<<model-spill-1>>=
+cat(models[["spill-1"]]$formula)
+@
+
+\noindent Steps of the random-effects selection:
+
+<<model-log-spill-1, echo=FALSE, results="asis">>=
+re_log("spill-1")
+@
+
+\noindent Fixed effects (log reading times):
+
+<<model-fixef-spill-1, echo=FALSE, results="asis">>=
+tab(fixef_table(models[["spill-1"]]$model), align = "lrrrr", row.names = FALSE)
+@
+
+\noindent Simple effects (\texttt{emmeans}): antecedent type within each
+pronoun context:
+
+<<model-simple-spill-1, echo=FALSE, results="asis">>=
+tab(simple_table("spill-1"), align = "lrrrr", row.names = FALSE)
+@
+
+\subsection{Effect: slower reading after negated indefinites (main effect of antecedent type)}
+
+\begin{itemize}
+  \item \emph{What:} The first word after the pronoun is read more slowly
+after a negated indefinite than after a negated proper name, averaged over
+both pronoun contexts: \Sexpr{main_ms("spill-1", "ant")}\,ms (main effect of
+antecedent type, \Sexpr{st("spill-1", "ant")}). The interaction is not
+significant (\Sexpr{st("spill-1", "ant:pron")}).
+  \item \emph{Where:} on the first spillover word (e.g.\ \emph{einen}).
+  \item \emph{Interpretation:} A cost of negated-indefinite antecedents
+after the pronoun, not shown to depend on the pronoun context. Which context
+it comes from is the question of the next subsection.
+\end{itemize}
+
+\subsection{Effect: slower reading after negated indefinites in non-veridical contexts (\textsc{ni} $-$ \textsc{pn} within \textsc{nver})}
+
+\begin{itemize}
+  \item \emph{What:} In the non-veridical context, the first word after the
+pronoun is read more slowly after a negated indefinite than after a negated
+proper name (\Sexpr{dms("spill-1", "NI", "NVER", "PN", "NVER")}\,ms,
+\Sexpr{ss("spill-1", "NVER")}). In the veridical context the difference is not
+significant (\Sexpr{dms("spill-1", "NI", "VER", "PN", "VER")}\,ms,
+\Sexpr{ss("spill-1", "VER")}); since the interaction is not significant either,
+the data do not show that the difference is specific to \textsc{nver}.
+  \item \emph{Where:} on the first spillover word (e.g.\ \emph{einen}).
+  \item \emph{Interpretation:} The same pattern as at the auxiliary, now
+after the pronoun: support for the modal subordination cost (P1) in the
+planned \textsc{nver} comparison, and no evidence for an infelicity cost in
+the veridical context (P2). The pronoun-context difference (\textsc{ver} read
+more slowly than \textsc{nver}; see Things to note) is not significant in this
+model (\Sexpr{st("spill-1", "pron")}).
+\end{itemize}
+
+\section{Spillover 2 (spill-2)}
+
+\subsection{Overview}
+
+<<words-spill-2, echo=FALSE, results="asis">>=
+region_words("spill-2")
+@
+
+\medskip\needspace{9cm}\noindent Example item 13: \emph{langen}. The histogram shows the
+distribution of reading times in this region (bins of 10\,ms):
+
+<<hist-spill-2, echo=FALSE, fig.width=7, fig.height=2.5>>=
+rt_hist(filter(roi, region == "spill-2"), "Reading times at spill-2")
+@
+
+\subsection{Summary statistics and graphical summaries}
+
+\noindent Condition means and within-participant standard errors for this
+region, computed from one mean per participant and condition:
+
+<<summary-spill-2>>=
+errorbars[["spill-2"]] <- roi %>%
+  filter(region == "spill-2") %>%
+  # one mean per participant and condition (participants are the unit)
+  group_by(Subj, antType, pronCont) %>%
+  summarise(ReadTimes = mean(ReadTimes), .groups = "drop") %>%
+  as.data.frame() %>%
+  Rmisc::summarySEwithin(measurevar = "ReadTimes",
+                         withinvars = c("antType", "pronCont"),
+                         idvar = "Subj", na.rm = TRUE) %>%
+  na.omit()
+@
+
+\noindent The table gives the means (ms) with standard errors in parentheses:
+
+<<means-spill-2, echo=FALSE, results="asis">>=
+tab(summary_row(errorbars[["spill-2"]]), align = "rrrr")
+@
+
+\needspace{9.5cm}\noindent The plot shows the same means, with error bars of $\pm$1 standard
+error, by antecedent type and pronoun context:
+
+<<plot-spill-2, echo=FALSE, fig.width=2.5, fig.height=3>>=
+region_plot(errorbars[["spill-2"]])
+@
+
+\paragraph{Things to note} (descriptive; in brackets: the corresponding model
+result, see the Model subsection)
+\begin{itemize}
+  \item The effect of pronoun context found at spill-1 largely disappears. [Model: main effect of pronoun context \Sexpr{st("spill-2", "pron")}.]
+\end{itemize}
+
+\subsection{Model}
+
+\noindent The model for this region, with the random-effects structure
+selected by the procedure in Section~\ref{sec:model-spec}:
+
+<<model-spill-2>>=
+cat(models[["spill-2"]]$formula)
+@
+
+\noindent Steps of the random-effects selection:
+
+<<model-log-spill-2, echo=FALSE, results="asis">>=
+re_log("spill-2")
+@
+
+\noindent Fixed effects (log reading times):
+
+<<model-fixef-spill-2, echo=FALSE, results="asis">>=
+tab(fixef_table(models[["spill-2"]]$model), align = "lrrrr", row.names = FALSE)
+@
+
+\noindent Simple effects (\texttt{emmeans}): antecedent type within each
+pronoun context:
+
+<<model-simple-spill-2, echo=FALSE, results="asis">>=
+tab(simple_table("spill-2"), align = "lrrrr", row.names = FALSE)
+@
+
+\section{Spillover 3 (spill-3)}
+
+\subsection{Overview}
+
+<<words-spill-3, echo=FALSE, results="asis">>=
+region_words("spill-3")
+@
+
+\medskip\needspace{9cm}\noindent Example item 13: \emph{Post}. The histogram shows the
+distribution of reading times in this region (bins of 10\,ms):
+
+<<hist-spill-3, echo=FALSE, fig.width=7, fig.height=2.5>>=
+rt_hist(filter(roi, region == "spill-3"), "Reading times at spill-3")
+@
+
+\subsection{Summary statistics and graphical summaries}
+
+\noindent Condition means and within-participant standard errors for this
+region, computed from one mean per participant and condition:
+
+<<summary-spill-3>>=
+errorbars[["spill-3"]] <- roi %>%
+  filter(region == "spill-3") %>%
+  # one mean per participant and condition (participants are the unit)
+  group_by(Subj, antType, pronCont) %>%
+  summarise(ReadTimes = mean(ReadTimes), .groups = "drop") %>%
+  as.data.frame() %>%
+  Rmisc::summarySEwithin(measurevar = "ReadTimes",
+                         withinvars = c("antType", "pronCont"),
+                         idvar = "Subj", na.rm = TRUE) %>%
+  na.omit()
+@
+
+\noindent The table gives the means (ms) with standard errors in parentheses:
+
+<<means-spill-3, echo=FALSE, results="asis">>=
+tab(summary_row(errorbars[["spill-3"]]), align = "rrrr")
+@
+
+\needspace{9.5cm}\noindent The plot shows the same means, with error bars of $\pm$1 standard
+error, by antecedent type and pronoun context:
+
+<<plot-spill-3, echo=FALSE, fig.width=2.5, fig.height=3>>=
+region_plot(errorbars[["spill-3"]])
+@
+
+\paragraph{Things to note} (descriptive; in brackets: the corresponding model
+result, see the Model subsection)
+\begin{itemize}
+  \item The effect of pronoun context found at spill-1 is no longer present. [Model: main effect of pronoun context \Sexpr{st("spill-3", "pron")}.]
+\end{itemize}
+
+\subsection{Model}
+
+\noindent The model for this region, with the random-effects structure
+selected by the procedure in Section~\ref{sec:model-spec}:
+
+<<model-spill-3>>=
+cat(models[["spill-3"]]$formula)
+@
+
+\noindent Steps of the random-effects selection:
+
+<<model-log-spill-3, echo=FALSE, results="asis">>=
+re_log("spill-3")
+@
+
+\noindent Fixed effects (log reading times):
+
+<<model-fixef-spill-3, echo=FALSE, results="asis">>=
+tab(fixef_table(models[["spill-3"]]$model), align = "lrrrr", row.names = FALSE)
+@
+
+\noindent Simple effects (\texttt{emmeans}): antecedent type within each
+pronoun context:
+
+<<model-simple-spill-3, echo=FALSE, results="asis">>=
+tab(simple_table("spill-3"), align = "lrrrr", row.names = FALSE)
+@
+
+\subsection{Effect: slower reading after negated indefinites (main effect of antecedent type)}
+
+\begin{itemize}
+  \item \emph{What:} The third word after the pronoun is read more slowly
+after a negated indefinite than after a negated proper name, averaged over
+both pronoun contexts: \Sexpr{main_ms("spill-3", "ant")}\,ms (main effect of
+antecedent type, \Sexpr{st("spill-3", "ant")}). The interaction is not
+significant (\Sexpr{st("spill-3", "ant:pron")}).
+  \item \emph{Where:} on the third spillover word (e.g.\ \emph{Post}). It is
+never the last word of the sentence, so this is not a sentence wrap-up effect.
+  \item \emph{Interpretation:} The antecedent-type effect of spill-1 again.
+At spill-2 it is present but weaker (\Sexpr{st("spill-2", "ant")}), so it
+plausibly persists from the auxiliary to the end of the region of interest
+rather than appearing anew at spill-3. In the trial-order analysis, however,
+it comes from the second half alone (\texttt{e1a-trial-order.pdf}, spill-3).
+\end{itemize}
+
+\subsection{Effect: slower reading after negated indefinites in non-veridical contexts (\textsc{ni} $-$ \textsc{pn} within \textsc{nver})}
+
+\begin{itemize}
+  \item \emph{What:} In the non-veridical context, the third word after the
+pronoun is read more slowly after a negated indefinite than after a negated
+proper name (\Sexpr{dms("spill-3", "NI", "NVER", "PN", "NVER")}\,ms,
+\Sexpr{ss("spill-3", "NVER")}). In the veridical context the difference is not
+significant (\Sexpr{dms("spill-3", "NI", "VER", "PN", "VER")}\,ms,
+\Sexpr{ss("spill-3", "VER")}); the interaction is not significant either.
+  \item \emph{Where:} on the third spillover word (e.g.\ \emph{Post}).
+  \item \emph{Interpretation:} The planned \textsc{nver} comparison (P1)
+again supports a modal subordination cost, as at the auxiliary and spill-1;
+again, there is no evidence for an infelicity cost in the veridical context
+(P2).
+\end{itemize}
+
+\end{document}
