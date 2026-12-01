@@ -14,7 +14,6 @@ The study is a self-paced reading experiment in German with two sub-experiments 
 | Folder | Contents |
 |---|---|
 | [`experiment/`](experiment/) | Everything about the experiment: PCIbex scripts, materials, data and analyses (see [`experiment/README.md`](experiment/README.md)). |
-| `paper/` | The ELM paper (LaTeX source and PDF; will be added with the final version). |
 | [`presentations/`](presentations/) | Abstract, poster and handout, including results of Exp. 1B. |
 
 ## Cross-references
@@ -27,6 +26,6 @@ The study is a self-paced reading experiment in German with two sub-experiments 
 
 Copyright © 2026 Morwenna Hoeks and Lisa Hofmann.
 
-- **Data, materials, paper and presentations** are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) ([`LICENSE`](LICENSE)). Please cite the paper when you reuse them.
+- **Data, materials and presentations** are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) ([`LICENSE`](LICENSE)). Please cite the paper when you reuse them.
 - **Code** (the R scripts and knitr reports in `experiment/analysis/`, `experiment/materials/make-materials.py` and the PCIbex scripts in `experiment/pcibex/`) is licensed under the [MIT License](LICENSE-code).
 - **Third-party files** keep their own licenses: the Lato fonts in `presentations/26-ELM-poster/Lato/` (SIL Open Font License, [`OFL.txt`](presentations/26-ELM-poster/Lato/OFL.txt)) and the Gemini beamer theme in `presentations/26-ELM-poster/` (MIT License, [`LICENSE-gemini.md`](presentations/26-ELM-poster/LICENSE-gemini.md)).
